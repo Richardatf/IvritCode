@@ -4,4 +4,8 @@ Cantillation is a modifier layer attached to Hebrew instructions. The Unicode pa
 
 The keyboard's font selector changes display only. Program identity, normalization, and execution depend on Unicode code points and the versioned language rules, never on a font's glyph shapes.
 
-In permissive mode, cantillation is retained as execution-neutral metadata. Strict mode reports it as unsupported because the full structural control model has not been implemented. The modifier registry contains draft analogies for grouping and continuation; these are proposals, not active runtime behavior or claims about the historical meaning of the marks.
+By default, cantillation remains execution-neutral metadata. Strict mode reports it as unsupported unless a profile that recognizes the mark is explicitly selected.
+
+The Observatory offers the opt-in `prose-experimental-0.1` profile. It exposes a limited project-defined mapping for common prose accents. Each recognized mapping is recorded as a typed `teamimEffects` entry and a trace note. Grouping, separation, and binding effects are currently descriptive metadata: they do not yet build a phrase tree or change letter-register operations. The Sof pasuq mapping ends execution after its host instruction. This experimental behavior is a computational analogy, not a traditional interpretation, and must not be represented as the historical meaning of the marks.
+
+The profile is versioned and disabled by default. Marks outside its mapping remain neutral in permissive mode and are rejected in strict mode. The Psalms/Proverbs/Job accentual system and context-sensitive Masoretic hierarchy are not implemented by this profile.

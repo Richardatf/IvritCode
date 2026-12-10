@@ -16,6 +16,7 @@ import {
   toBalanced,
   type ExecutionResult,
   type IvritState,
+  type TeamimProfile,
   type TraceMode,
 } from "@ivritcode/core";
 import { analyzeLexicon, loadLexicon, type LexiconData } from "@ivritcode/lexicon";
@@ -114,6 +115,7 @@ const valueAt = (result: ExecutionResult | undefined, index: number): IvritState
 export function App() {
   const [source, setSource] = useState(SAMPLE),
     [strict, setStrict] = useState(false),
+    [teamimProfile, setTeamimProfile] = useState<TeamimProfile>("disabled"),
     [traceMode, setTraceMode] = useState<TraceMode>("full"),
     [mode, setMode] = useState<InitialMode>("zero"),
     [seed, setSeed] = useState("22"),
@@ -190,6 +192,7 @@ export function App() {
       const output = executeProgram(parseProgram(source, { filename: "observatory.ivc" }), {
         initialState: initialState(mode, seed),
         strictModifiers: strict,
+        teamimProfile,
         trace: traceMode,
       });
       setResult(output);
@@ -205,6 +208,7 @@ export function App() {
       const full = executeProgram(source, {
         initialState: initialState(mode, seed),
         strictModifiers: strict,
+        teamimProfile,
         trace: "full",
       });
       setResult(full);
@@ -1348,6 +1352,16 @@ export function App() {
                   />{" "}
                   Strict modifiers
                 </label>
+                <label title="Activates a project-defined, experimental prose mapping for recognized cantillation marks.">
+                  <input
+                    type="checkbox"
+                    checked={teamimProfile === "prose-experimental-0.1"}
+                    onChange={(e) =>
+                      setTeamimProfile(e.target.checked ? "prose-experimental-0.1" : "disabled")
+                    }
+                  />{" "}
+                  Experimental prose te’amim
+                </label>
                 <label>
                   Trace
                   <select
@@ -1378,6 +1392,11 @@ export function App() {
                   </label>
                 )}
               </div>
+              {teamimProfile !== "disabled" && (
+                <p className="modifier-notes" role="note">
+                  Experimental project analogy: mapped accents appear in the trace; Sof pasuq ends the run. This profile does not claim to reproduce traditional cantillation semantics.
+                </p>
+              )}
             </section>
             <section className="panel observatory">
               <div className="section-title">
