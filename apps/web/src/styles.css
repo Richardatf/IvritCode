@@ -63,6 +63,9 @@
   --line: #fff;
   --focus: #00ffff;
 }
+:root[data-hebrew-font="serif"] {
+  --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
+}
 * {
   box-sizing: border-box;
 }
@@ -441,6 +444,28 @@ main {
   line-height: 1.5;
   text-align: right;
 }
+.keyboard-heading-tools {
+  display: grid;
+  justify-items: end;
+  gap: 0.65rem;
+}
+.keyboard-heading-tools > p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: right;
+}
+.keyboard-font-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.keyboard-font-control select {
+  padding: 0.45rem 0.65rem;
+}
 .keyboard-group h4 {
   margin-bottom: 0.55rem;
   color: var(--muted);
@@ -477,6 +502,20 @@ main {
   min-width: 76px;
   min-height: 68px;
   line-height: 1;
+}
+.additional-cantillation {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+.additional-cantillation summary {
+  width: fit-content;
+  cursor: pointer;
+  padding: 0.45rem 0;
+  color: var(--gold-bright);
+}
+.additional-cantillation > p {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
 }
 .mark-key small {
   margin-top: 0.35rem;
@@ -1810,7 +1849,11 @@ footer {
   .keyboard-heading {
     display: block;
   }
-  .keyboard-heading > p {
+  .keyboard-heading-tools {
+    justify-items: stretch;
+    margin-top: 0.5rem;
+  }
+  .keyboard-heading-tools > p {
     margin-top: 0.5rem;
     text-align: left;
   }
