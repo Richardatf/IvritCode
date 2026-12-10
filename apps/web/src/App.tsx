@@ -1394,7 +1394,9 @@ export function App() {
               </div>
               {teamimProfile !== "disabled" && (
                 <p className="modifier-notes" role="note">
-                  Experimental project analogy: mapped accents appear in the trace; Sof pasuq ends the run. This profile does not claim to reproduce traditional cantillation semantics.
+                  Experimental project analogy: mapped accents appear in the trace; Sof pasuq ends
+                  the run. This profile does not claim to reproduce traditional cantillation
+                  semantics.
                 </p>
               )}
             </section>

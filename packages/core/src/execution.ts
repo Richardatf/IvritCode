@@ -92,34 +92,92 @@ export interface ExecutionResult {
 const hasDagesh = (instruction: ParsedInstruction) =>
   instruction.niqqud.some((mark) => mark.name === "Dagesh");
 const TEAMIM_ACTIONS: Readonly<Record<string, Omit<TeamimEffect, "mark">>> = {
-  "Sof pasuq": { action: "TERMINATE_SEQUENCE", accentClass: "SPECIAL", strength: 100, scope: "SEQUENCE" },
-  Etnahta: { action: "CLOSE_MAJOR_GROUP", accentClass: "DISJUNCTIVE", strength: 90, scope: "GROUP" },
-  "Segol accent": { action: "CLOSE_GROUP", accentClass: "DISJUNCTIVE", strength: 80, scope: "GROUP" },
+  "Sof pasuq": {
+    action: "TERMINATE_SEQUENCE",
+    accentClass: "SPECIAL",
+    strength: 100,
+    scope: "SEQUENCE",
+  },
+  Etnahta: {
+    action: "CLOSE_MAJOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 90,
+    scope: "GROUP",
+  },
+  "Segol accent": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 80,
+    scope: "GROUP",
+  },
   Shalshelet: { action: "CLOSE_GROUP", accentClass: "DISJUNCTIVE", strength: 80, scope: "GROUP" },
-  "Zaqef qatan": { action: "CLOSE_GROUP", accentClass: "DISJUNCTIVE", strength: 75, scope: "GROUP" },
-  "Zaqef gadol": { action: "CLOSE_GROUP", accentClass: "DISJUNCTIVE", strength: 75, scope: "GROUP" },
-  Tipeha: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 60, scope: "PHRASE" },
+  "Zaqef qatan": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 75,
+    scope: "GROUP",
+  },
+  "Zaqef gadol": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 75,
+    scope: "GROUP",
+  },
+  Tipeha: {
+    action: "CLOSE_MINOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 60,
+    scope: "PHRASE",
+  },
   Revia: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 55, scope: "PHRASE" },
   Zarqa: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 50, scope: "PHRASE" },
-  Pashta: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 50, scope: "PHRASE" },
+  Pashta: {
+    action: "CLOSE_MINOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 50,
+    scope: "PHRASE",
+  },
   Yetiv: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 50, scope: "PHRASE" },
   Tevir: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 45, scope: "TOKEN" },
   Geresh: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
   "Geresh muqdam": { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
   Gershayim: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
   "Qarney para": { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 35, scope: "TOKEN" },
-  "Telisha gedola": { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 35, scope: "TOKEN" },
+  "Telisha gedola": {
+    action: "SEPARATE",
+    accentClass: "DISJUNCTIVE",
+    strength: 35,
+    scope: "TOKEN",
+  },
   Pazer: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 35, scope: "TOKEN" },
   Munah: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
   Mahapakh: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
   Merkha: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
-  "Merkha kefula": { action: "BIND_STRONG_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  "Merkha kefula": {
+    action: "BIND_STRONG_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
   Darga: { action: "CHAIN_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
   Qadma: { action: "CHAIN_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
-  "Telisha qetana": { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
-  "Yerah ben yomo": { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  "Telisha qetana": {
+    action: "BIND_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
+  "Yerah ben yomo": {
+    action: "BIND_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
 };
-const teamimEffectsFor = (instruction: ParsedInstruction, profile: TeamimProfile): TeamimEffect[] =>
+const teamimEffectsFor = (
+  instruction: ParsedInstruction,
+  profile: TeamimProfile,
+): TeamimEffect[] =>
   profile === "disabled"
     ? []
     : instruction.cantillation.flatMap((mark) => {
@@ -237,7 +295,11 @@ export function executeProgram(
       );
     steps++;
     halted = explicit || terminalTeamim;
-    haltReason = explicit ? "explicit-tav-dagesh" : terminalTeamim ? "cantillation-terminal" : "end-of-input";
+    haltReason = explicit
+      ? "explicit-tav-dagesh"
+      : terminalTeamim
+        ? "cantillation-terminal"
+        : "end-of-input";
     if (traceMode !== "none")
       trace.push({
         step: steps,
@@ -254,7 +316,10 @@ export function executeProgram(
           ...(instruction.cantillation.length
             ? [`Cantillation: ${instruction.cantillation.map((m) => m.name).join(", ")}`]
             : []),
-          ...teamimEffects.map((effect) => `Experimental te'am: ${effect.action} (${effect.accentClass}, strength ${effect.strength}, ${effect.scope})`),
+          ...teamimEffects.map(
+            (effect) =>
+              `Experimental te'am: ${effect.action} (${effect.accentClass}, strength ${effect.strength}, ${effect.scope})`,
+          ),
           ...(explicit ? ["Explicit halt after sealed Tav checkpoint"] : []),
           ...(instruction.letter === "י" && hasDagesh(instruction)
             ? ["Yod with Dagesh deliberately unified all visible registers"]
