@@ -1599,7 +1599,7 @@ td {
 }
 .trace-list button {
   display: grid;
-  grid-template-columns: 2rem 2rem 5rem 1fr auto;
+  grid-template-columns: 2rem 2rem 5rem minmax(0, 1fr) auto;
   align-items: center;
   text-align: left;
   gap: 0.55rem;
@@ -1608,8 +1608,50 @@ td {
   font: 1.2rem var(--hebrew);
   color: var(--gold-bright);
 }
-.trace-list button > small {
+.trace-meta {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.trace-meta > small {
   color: var(--muted);
+}
+.teamim-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.teamim-effect {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+.teamim-effect b,
+.teamim-effect i,
+.teamim-effect em {
+  font-style: normal;
+}
+.teamim-effect b {
+  color: var(--gold-bright);
+}
+.teamim-effect i {
+  color: var(--text);
+}
+.teamim-effect em {
+  color: var(--muted);
+}
+.teamim-effect.executable {
+  border-color: var(--danger);
+}
+.teamim-effect.executable em {
+  color: var(--danger);
 }
 .trace-list button > em {
   color: var(--danger);
@@ -1924,7 +1966,7 @@ footer {
   .trace-list button {
     grid-template-columns: 2rem 2rem 1fr;
   }
-  .trace-list button > small {
+  .trace-meta {
     grid-column: 1/-1;
   }
   .gate-layout {

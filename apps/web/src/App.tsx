@@ -1521,10 +1521,33 @@ export function App() {
                       <b>{row.step.toString().padStart(2, "0")}</b>
                       <span lang="he">{row.instruction.source.raw}</span>
                       <strong>{LETTER_NAMES[row.instruction.opcodeIndex]}</strong>
-                      <small>
-                        {row.changedRegisters.length} registers changed · A∞ {row.alephOlamBefore}→
-                        {row.alephOlamAfter}
-                      </small>
+                      <div className="trace-meta">
+                        <small>
+                          {row.changedRegisters.length} registers changed · A∞ {row.alephOlamBefore}
+                          →{row.alephOlamAfter}
+                        </small>
+                        {row.teamimEffects.length > 0 && (
+                          <div
+                            className="teamim-effects"
+                            aria-label="Experimental cantillation trace effects"
+                          >
+                            {row.teamimEffects.map((effect) => {
+                              const executable = effect.action === "TERMINATE_SEQUENCE";
+                              return (
+                                <span
+                                  className={`teamim-effect${executable ? " executable" : " annotation"}`}
+                                  key={`${effect.mark}-${effect.action}`}
+                                  title={`${effect.accentClass} · strength ${effect.strength} · ${effect.scope}`}
+                                >
+                                  <b>{effect.mark}</b>
+                                  <i>{effect.action}</i>
+                                  <em>{executable ? "ends run" : "trace only"}</em>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                       {row.halted && <em>HALT</em>}
                     </button>
                   ))
