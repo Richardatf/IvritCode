@@ -1,6 +1,8 @@
 export {
+  CANTILLATION_NAMES,
   HEBREW_LETTERS,
   LETTER_NAMES,
+  NIQQUD_NAMES,
   parseProgram,
   type HebrewLetter,
   type IvritProgram,

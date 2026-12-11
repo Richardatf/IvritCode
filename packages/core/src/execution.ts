@@ -3,7 +3,24 @@ import { StepLimitExceededError, UnsupportedModifierError } from "./errors.js";
 import { applyLetter, getInstructionDefinition } from "./instructions.js";
 import { makeZeroState, normalizeState, type IvritState } from "./state.js";
 export type TraceMode = "none" | "summary" | "full";
-export type HaltReason = "end-of-input" | "explicit-tav-dagesh";
+export type HaltReason = "end-of-input" | "explicit-tav-dagesh" | "cantillation-terminal";
+export type TeamimProfile = "disabled" | "prose-experimental-0.1";
+export type TeamimAction =
+  | "TERMINATE_SEQUENCE"
+  | "CLOSE_MAJOR_GROUP"
+  | "CLOSE_GROUP"
+  | "CLOSE_MINOR_GROUP"
+  | "SEPARATE"
+  | "BIND_NEXT"
+  | "BIND_STRONG_NEXT"
+  | "CHAIN_NEXT";
+export interface TeamimEffect {
+  readonly mark: string;
+  readonly action: TeamimAction;
+  readonly accentClass: "DISJUNCTIVE" | "CONJUNCTIVE" | "SPECIAL";
+  readonly strength: number;
+  readonly scope: "TOKEN" | "PHRASE" | "GROUP" | "SEQUENCE";
+}
 export interface RegisterChange {
   readonly index: number;
   readonly before: number;
@@ -19,6 +36,7 @@ export interface ExecutionStep {
   readonly alephOlamAfter: number;
   readonly halted: boolean;
   readonly notes: readonly string[];
+  readonly teamimEffects: readonly TeamimEffect[];
 }
 export interface ExecutionContext {
   readonly engineVersion: string;
@@ -31,6 +49,7 @@ export interface ExecutionContext {
   readonly permissions: ReadonlySet<string>;
   readonly metadata: Readonly<Record<string, unknown>>;
   readonly strictModifiers: boolean;
+  readonly teamimProfile: TeamimProfile;
   readonly debug: boolean;
   readonly programHash: string;
   readonly startedAt: string;
@@ -53,6 +72,7 @@ export interface ExecutionOptions {
   readonly maxSteps?: number;
   readonly trace?: TraceMode;
   readonly strictModifiers?: boolean;
+  readonly teamimProfile?: TeamimProfile;
   readonly programName?: string;
   readonly deterministicSeed?: number;
   readonly permissions?: ReadonlySet<string>;
@@ -71,6 +91,99 @@ export interface ExecutionResult {
 }
 const hasDagesh = (instruction: ParsedInstruction) =>
   instruction.niqqud.some((mark) => mark.name === "Dagesh");
+const TEAMIM_ACTIONS: Readonly<Record<string, Omit<TeamimEffect, "mark">>> = {
+  "Sof pasuq": {
+    action: "TERMINATE_SEQUENCE",
+    accentClass: "SPECIAL",
+    strength: 100,
+    scope: "SEQUENCE",
+  },
+  Etnahta: {
+    action: "CLOSE_MAJOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 90,
+    scope: "GROUP",
+  },
+  "Segol accent": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 80,
+    scope: "GROUP",
+  },
+  Shalshelet: { action: "CLOSE_GROUP", accentClass: "DISJUNCTIVE", strength: 80, scope: "GROUP" },
+  "Zaqef qatan": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 75,
+    scope: "GROUP",
+  },
+  "Zaqef gadol": {
+    action: "CLOSE_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 75,
+    scope: "GROUP",
+  },
+  Tipeha: {
+    action: "CLOSE_MINOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 60,
+    scope: "PHRASE",
+  },
+  Revia: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 55, scope: "PHRASE" },
+  Zarqa: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 50, scope: "PHRASE" },
+  Pashta: {
+    action: "CLOSE_MINOR_GROUP",
+    accentClass: "DISJUNCTIVE",
+    strength: 50,
+    scope: "PHRASE",
+  },
+  Yetiv: { action: "CLOSE_MINOR_GROUP", accentClass: "DISJUNCTIVE", strength: 50, scope: "PHRASE" },
+  Tevir: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 45, scope: "TOKEN" },
+  Geresh: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
+  "Geresh muqdam": { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
+  Gershayim: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 40, scope: "TOKEN" },
+  "Qarney para": { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 35, scope: "TOKEN" },
+  "Telisha gedola": {
+    action: "SEPARATE",
+    accentClass: "DISJUNCTIVE",
+    strength: 35,
+    scope: "TOKEN",
+  },
+  Pazer: { action: "SEPARATE", accentClass: "DISJUNCTIVE", strength: 35, scope: "TOKEN" },
+  Munah: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  Mahapakh: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  Merkha: { action: "BIND_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  "Merkha kefula": {
+    action: "BIND_STRONG_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
+  Darga: { action: "CHAIN_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  Qadma: { action: "CHAIN_NEXT", accentClass: "CONJUNCTIVE", strength: 0, scope: "PHRASE" },
+  "Telisha qetana": {
+    action: "BIND_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
+  "Yerah ben yomo": {
+    action: "BIND_NEXT",
+    accentClass: "CONJUNCTIVE",
+    strength: 0,
+    scope: "PHRASE",
+  },
+};
+const teamimEffectsFor = (
+  instruction: ParsedInstruction,
+  profile: TeamimProfile,
+): TeamimEffect[] =>
+  profile === "disabled"
+    ? []
+    : instruction.cantillation.flatMap((mark) => {
+        const effect = TEAMIM_ACTIONS[mark.name];
+        return effect ? [{ mark: mark.name, ...effect }] : [];
+      });
 const programHash = (source: string) => {
   let hash = 2166136261;
   for (const character of source) {
@@ -98,6 +211,7 @@ const contextFor = (
     permissions: options.permissions ?? new Set(),
     metadata: options.metadata ?? {},
     strictModifiers: options.strictModifiers ?? false,
+    teamimProfile: options.teamimProfile ?? "disabled",
     debug: options.debug ?? false,
     programHash: programHash(program.normalizedSource),
     startedAt: now,
@@ -107,7 +221,7 @@ const contextFor = (
 export function stepInstruction(
   state: IvritState,
   instruction: ParsedInstruction,
-  options: Pick<ExecutionOptions, "strictModifiers"> = {},
+  options: Pick<ExecutionOptions, "strictModifiers" | "teamimProfile"> = {},
 ): IvritState {
   if (options.strictModifiers) {
     const unsupported = instruction.niqqud.find(
@@ -119,12 +233,21 @@ export function stepInstruction(
         instruction.source,
         "Use permissive mode or remove the mark.",
       );
-    if (instruction.cantillation.length)
+    if (instruction.cantillation.length && (options.teamimProfile ?? "disabled") === "disabled")
       throw new UnsupportedModifierError(
         `${instruction.cantillation[0]!.name} is preserved but has no execution behavior in strict mode.`,
         instruction.source,
         "Use permissive mode to retain it as neutral.",
       );
+    if ((options.teamimProfile ?? "disabled") !== "disabled") {
+      const unmapped = instruction.cantillation.find((mark) => !TEAMIM_ACTIONS[mark.name]);
+      if (unmapped)
+        throw new UnsupportedModifierError(
+          `${unmapped.name} is not mapped in the selected experimental prose profile.`,
+          instruction.source,
+          "Use permissive mode or disable the profile.",
+        );
+    }
   }
   if (instruction.letter === "י" && hasDagesh(instruction)) {
     const unified = [...normalizeState(state)],
@@ -164,13 +287,19 @@ export function executeProgram(
       );
     const before = state,
       stateAfter = stepInstruction(state, instruction, options),
+      teamimEffects = teamimEffectsFor(instruction, options.teamimProfile ?? "disabled"),
+      terminalTeamim = teamimEffects.some((effect) => effect.action === "TERMINATE_SEQUENCE"),
       explicit = instruction.letter === "ת" && hasDagesh(instruction),
       changes = before.flatMap((value, index) =>
         value === stateAfter[index] ? [] : [{ index, before: value, after: stateAfter[index]! }],
       );
     steps++;
-    halted = explicit;
-    haltReason = explicit ? "explicit-tav-dagesh" : "end-of-input";
+    halted = explicit || terminalTeamim;
+    haltReason = explicit
+      ? "explicit-tav-dagesh"
+      : terminalTeamim
+        ? "cantillation-terminal"
+        : "end-of-input";
     if (traceMode !== "none")
       trace.push({
         step: steps,
@@ -187,14 +316,19 @@ export function executeProgram(
           ...(instruction.cantillation.length
             ? [`Cantillation: ${instruction.cantillation.map((m) => m.name).join(", ")}`]
             : []),
+          ...teamimEffects.map(
+            (effect) =>
+              `Experimental te'am: ${effect.action} (${effect.accentClass}, strength ${effect.strength}, ${effect.scope})`,
+          ),
           ...(explicit ? ["Explicit halt after sealed Tav checkpoint"] : []),
           ...(instruction.letter === "י" && hasDagesh(instruction)
             ? ["Yod with Dagesh deliberately unified all visible registers"]
             : []),
         ],
+        teamimEffects,
       });
     state = stateAfter;
-    if (explicit) break;
+    if (halted) break;
   }
   if (!halted) halted = true;
   const context = contextFor(program, options, steps, halted, haltReason);

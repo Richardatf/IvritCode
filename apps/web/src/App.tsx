@@ -16,6 +16,7 @@ import {
   toBalanced,
   type ExecutionResult,
   type IvritState,
+  type TeamimProfile,
   type TraceMode,
 } from "@ivritcode/core";
 import { analyzeLexicon, loadLexicon, type LexiconData } from "@ivritcode/lexicon";
@@ -114,6 +115,7 @@ const valueAt = (result: ExecutionResult | undefined, index: number): IvritState
 export function App() {
   const [source, setSource] = useState(SAMPLE),
     [strict, setStrict] = useState(false),
+    [teamimProfile, setTeamimProfile] = useState<TeamimProfile>("disabled"),
     [traceMode, setTraceMode] = useState<TraceMode>("full"),
     [mode, setMode] = useState<InitialMode>("zero"),
     [seed, setSeed] = useState("22"),
@@ -190,6 +192,7 @@ export function App() {
       const output = executeProgram(parseProgram(source, { filename: "observatory.ivc" }), {
         initialState: initialState(mode, seed),
         strictModifiers: strict,
+        teamimProfile,
         trace: traceMode,
       });
       setResult(output);
@@ -205,6 +208,7 @@ export function App() {
       const full = executeProgram(source, {
         initialState: initialState(mode, seed),
         strictModifiers: strict,
+        teamimProfile,
         trace: "full",
       });
       setResult(full);
@@ -1348,6 +1352,16 @@ export function App() {
                   />{" "}
                   Strict modifiers
                 </label>
+                <label title="Activates a project-defined, experimental prose mapping for recognized cantillation marks.">
+                  <input
+                    type="checkbox"
+                    checked={teamimProfile === "prose-experimental-0.1"}
+                    onChange={(e) =>
+                      setTeamimProfile(e.target.checked ? "prose-experimental-0.1" : "disabled")
+                    }
+                  />{" "}
+                  Experimental prose te’amim
+                </label>
                 <label>
                   Trace
                   <select
@@ -1378,6 +1392,13 @@ export function App() {
                   </label>
                 )}
               </div>
+              {teamimProfile !== "disabled" && (
+                <p className="modifier-notes" role="note">
+                  Experimental project analogy: mapped accents appear in the trace; Sof pasuq ends
+                  the run. This profile does not claim to reproduce traditional cantillation
+                  semantics.
+                </p>
+              )}
             </section>
             <section className="panel observatory">
               <div className="section-title">
@@ -1500,10 +1521,33 @@ export function App() {
                       <b>{row.step.toString().padStart(2, "0")}</b>
                       <span lang="he">{row.instruction.source.raw}</span>
                       <strong>{LETTER_NAMES[row.instruction.opcodeIndex]}</strong>
-                      <small>
-                        {row.changedRegisters.length} registers changed · A∞ {row.alephOlamBefore}→
-                        {row.alephOlamAfter}
-                      </small>
+                      <div className="trace-meta">
+                        <small>
+                          {row.changedRegisters.length} registers changed · A∞ {row.alephOlamBefore}
+                          →{row.alephOlamAfter}
+                        </small>
+                        {row.teamimEffects.length > 0 && (
+                          <div
+                            className="teamim-effects"
+                            aria-label="Experimental cantillation trace effects"
+                          >
+                            {row.teamimEffects.map((effect) => {
+                              const executable = effect.action === "TERMINATE_SEQUENCE";
+                              return (
+                                <span
+                                  className={`teamim-effect${executable ? " executable" : " annotation"}`}
+                                  key={`${effect.mark}-${effect.action}`}
+                                  title={`${effect.accentClass} · strength ${effect.strength} · ${effect.scope}`}
+                                >
+                                  <b>{effect.mark}</b>
+                                  <i>{effect.action}</i>
+                                  <em>{executable ? "ends run" : "trace only"}</em>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                       {row.halted && <em>HALT</em>}
                     </button>
                   ))

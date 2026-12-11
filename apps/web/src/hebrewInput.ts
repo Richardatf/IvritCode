@@ -4,7 +4,7 @@ export interface HebrewEdit {
   readonly error?: string;
 }
 const HEBREW_LETTER = /[\u05D0-\u05EA]/u;
-const HEBREW_MARK = /[\u0591-\u05BD\u05BF-\u05C2\u05C4-\u05C7]/u;
+const HEBREW_MARK = /[\u0591-\u05BD\u05BF-\u05C2\u05C4-\u05C7]|\u05C3/u;
 
 export function insertHebrewInput(
   value: string,
