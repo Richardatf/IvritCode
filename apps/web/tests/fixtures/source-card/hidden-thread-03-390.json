@@ -1,0 +1,82 @@
+{
+  "schema": "lumina-hidden-threads-source-card-0.1",
+  "collection": "The Hidden Threads of Torah",
+  "catalog": {
+    "relativePath": "/hidden-threads/gems.json",
+    "byteLength": 61375,
+    "sha256": "a289af18034f7b305adfcd2e519f8fb9821f2ac831b5844328459c9c2c778129",
+    "digestStatus": "computed",
+    "method": "SHA-256 of the exact fetched UTF-8 catalog response bytes; not a digest of the cited ancient source."
+  },
+  "discovery": {
+    "id": "03",
+    "title": "The Name is there",
+    "theme": "The Music of the Vowels",
+    "verseOrReferenceLabel": "Deuteronomy 12:5; Ezekiel 48:35",
+    "displayedWord": {
+      "exactDisplay": "שֵׁם · שָׁם",
+      "normalization": {
+        "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+        "hebrewTokens": [
+          {
+            "exact": "שֵׁם",
+            "normalizedConsonants": "שם",
+            "startUTF16": 0,
+            "endUTF16": 4
+          },
+          {
+            "exact": "שָׁם",
+            "normalizedConsonants": "שם",
+            "startUTF16": 7,
+            "endUTF16": 11
+          }
+        ]
+      }
+    },
+    "abstract": "One consonantal skeleton holds name and there. Scripture places the Name there; rabbinic tradition makes a related wordplay.",
+    "evidenceClassification": {
+      "label": "Traditional",
+      "description": "A recognized Jewish interpretation or traditional wordplay; this is not necessarily the plain meaning or a historical etymology.",
+      "explicitClassificationNotes": [
+        "independent user meditation with an established rabbinic antecedent, not common etymology. “Wherever there may be” is Richard Allen Lee's particular spiritual extension."
+      ],
+      "limitation": "This is the curated discovery classification, not a numeric confidence score, a claim of common etymology, or independent validation of every citation. Preserve each block’s caveats."
+    },
+    "sourceWitnesses": {
+      "method": "Exact curated public research blocks and their explicit HTTPS links, as supplied in the catalog. Links were not re-fetched during export; the reference label may identify a verse, text, inscription, or topic. These blocks are research commentary, not complete ancient-source transcriptions.",
+      "blocks": [
+        {
+          "heading": "Richard's observation",
+          "bodyMarkdown": "שֵׁם (shem, name) and שָׁם (sham, there) share שם; where there is a place, His Name is there.",
+          "links": []
+        },
+        {
+          "heading": "Texts",
+          "bodyMarkdown": "[Deuteronomy 12:5](https://www.sefaria.org/Deuteronomy.12.5) juxtaposes לָשׂוּם אֶת־שְׁמוֹ שָׁם (to place His name there). [Ezekiel 48:35](https://www.sefaria.org/Ezekiel.48.35) concludes with the city's name and the divine presence there. [Bava Batra 75b](https://www.sefaria.org/Bava_Batra.75b) offers the related traditional revocalization שָׁמָּה / שְׁמָהּ (there / its or her name).",
+          "links": [
+            {
+              "label": "Deuteronomy 12:5",
+              "url": "https://www.sefaria.org/Deuteronomy.12.5"
+            },
+            {
+              "label": "Ezekiel 48:35",
+              "url": "https://www.sefaria.org/Ezekiel.48.35"
+            },
+            {
+              "label": "Bava Batra 75b",
+              "url": "https://www.sefaria.org/Bava_Batra.75b"
+            }
+          ]
+        },
+        {
+          "heading": "Classification",
+          "bodyMarkdown": "independent user meditation with an established rabbinic antecedent, not common etymology. “Wherever there may be” is Richard Allen Lee's particular spiritual extension.",
+          "links": []
+        }
+      ]
+    },
+    "studyPath": "/hidden-threads.html#gem-03"
+  },
+  "collectionBoundary": "Only curated public research material and, when applicable, the explicit Word Lab reading choice are included. No personal reflections, bookmarks, reading history, Chavruta query or new run.",
+  "cardType": "discovery-source-study"
+}

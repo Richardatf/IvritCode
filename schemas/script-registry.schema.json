@@ -1,41 +1,669 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ivritcode.org/schemas/script-registry.schema.json",
-  "title": "IvritCode Script Registry",
+  "title": "IvritCode Script Registry (v2 compact rows)",
   "type": "object",
-  "required": ["schema", "version", "scripts", "letters", "meta_states"],
+  "required": [
+    "schema",
+    "version",
+    "scripts",
+    "letters",
+    "letter_record_fields",
+    "representation_defaults",
+    "modern_final_forms",
+    "meta_states"
+  ],
   "properties": {
-    "schema": { "const": "ivritcode.script-registry" },
-    "version": { "type": "string" },
-    "description": { "type": "string" },
-    "principles": { "type": "object" },
-    "status_types": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "confidence_types": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "scripts": { "type": "object", "required": ["MODERN", "PALEO", "PROTO", "RECOVERED"] },
+    "schema": {
+      "const": "ivritcode.script-registry"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^2\\.0\\."
+    },
+    "description": {
+      "type": "string"
+    },
+    "principles": {
+      "type": "object"
+    },
+    "status_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "confidence_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "scripts": {
+      "type": "object",
+      "required": [
+        "MODERN_HEBREW",
+        "ARAMAIC",
+        "PALEO_HEBREW",
+        "PHOENICIAN",
+        "PROTO_CANAANITE",
+        "PROTO_SINAITIC",
+        "IMPERIAL_ARAMAIC",
+        "SAMARITAN"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "MODERN_HEBREW": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:MODERN_HEBREW"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "ARAMAIC": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:ARAMAIC"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "PALEO_HEBREW": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:PALEO_HEBREW"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "PHOENICIAN": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:PHOENICIAN"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "PROTO_CANAANITE": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:PROTO_CANAANITE"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "PROTO_SINAITIC": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:PROTO_SINAITIC"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "IMPERIAL_ARAMAIC": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status",
+            "reference"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:IMPERIAL_ARAMAIC"
+            },
+            "name": {
+              "type": "string"
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "const": "ATTESTED"
+            },
+            "reference": {
+              "const": {
+                "kind": "UNICODE_REFERENCE",
+                "unicode_start": 67648,
+                "unicode_names": [
+                  "IMPERIAL ARAMAIC LETTER ALEPH",
+                  "IMPERIAL ARAMAIC LETTER BETH",
+                  "IMPERIAL ARAMAIC LETTER GIMEL",
+                  "IMPERIAL ARAMAIC LETTER DALETH",
+                  "IMPERIAL ARAMAIC LETTER HE",
+                  "IMPERIAL ARAMAIC LETTER WAW",
+                  "IMPERIAL ARAMAIC LETTER ZAYIN",
+                  "IMPERIAL ARAMAIC LETTER HETH",
+                  "IMPERIAL ARAMAIC LETTER TETH",
+                  "IMPERIAL ARAMAIC LETTER YODH",
+                  "IMPERIAL ARAMAIC LETTER KAPH",
+                  "IMPERIAL ARAMAIC LETTER LAMEDH",
+                  "IMPERIAL ARAMAIC LETTER MEM",
+                  "IMPERIAL ARAMAIC LETTER NUN",
+                  "IMPERIAL ARAMAIC LETTER SAMEKH",
+                  "IMPERIAL ARAMAIC LETTER AYIN",
+                  "IMPERIAL ARAMAIC LETTER PE",
+                  "IMPERIAL ARAMAIC LETTER SADHE",
+                  "IMPERIAL ARAMAIC LETTER QOPH",
+                  "IMPERIAL ARAMAIC LETTER RESH",
+                  "IMPERIAL ARAMAIC LETTER SHIN",
+                  "IMPERIAL ARAMAIC LETTER TAW"
+                ],
+                "chart": "https://www.unicode.org/charts/PDF/U10840.pdf",
+                "context": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/",
+                "evidence": "https://www.unicode.org/wg2/docs/n3339.pdf",
+                "font": "Noto Sans Imperial Aramaic",
+                "license": "OFL-1.1"
+              }
+            }
+          }
+        },
+        "SAMARITAN": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "direction",
+            "font_role",
+            "status",
+            "reference"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:SCRIPT:SAMARITAN"
+            },
+            "name": {
+              "type": "string"
+            },
+            "direction": {
+              "const": "RTL"
+            },
+            "font_role": {
+              "type": "string"
+            },
+            "status": {
+              "const": "ATTESTED"
+            },
+            "reference": {
+              "const": {
+                "kind": "UNICODE_REFERENCE",
+                "unicode_start": 2048,
+                "unicode_names": [
+                  "SAMARITAN LETTER ALAF",
+                  "SAMARITAN LETTER BIT",
+                  "SAMARITAN LETTER GAMAN",
+                  "SAMARITAN LETTER DALAT",
+                  "SAMARITAN LETTER IY",
+                  "SAMARITAN LETTER BAA",
+                  "SAMARITAN LETTER ZEN",
+                  "SAMARITAN LETTER IT",
+                  "SAMARITAN LETTER TIT",
+                  "SAMARITAN LETTER YUT",
+                  "SAMARITAN LETTER KAAF",
+                  "SAMARITAN LETTER LABAT",
+                  "SAMARITAN LETTER MIM",
+                  "SAMARITAN LETTER NUN",
+                  "SAMARITAN LETTER SINGAAT",
+                  "SAMARITAN LETTER IN",
+                  "SAMARITAN LETTER FI",
+                  "SAMARITAN LETTER TSAADIY",
+                  "SAMARITAN LETTER QUF",
+                  "SAMARITAN LETTER RISH",
+                  "SAMARITAN LETTER SHAN",
+                  "SAMARITAN LETTER TAAF"
+                ],
+                "chart": "https://www.unicode.org/charts/PDF/U0800.pdf",
+                "context": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/",
+                "evidence": "https://www.unicode.org/wg2/docs/n3377.pdf",
+                "font": "Noto Sans Samaritan",
+                "license": "OFL-1.1"
+              }
+            }
+          }
+        }
+      }
+    },
+    "letter_record_fields": {
+      "const": [
+        "machine_token",
+        "index",
+        "name",
+        "hebrew_name",
+        "gematria",
+        "transliteration",
+        "modern_glyph",
+        "modern_unicode",
+        "phoenician_glyph",
+        "phoenician_unicode",
+        "phoenician_unicode_name"
+      ]
+    },
     "letters": {
       "type": "array",
       "minItems": 22,
       "maxItems": 22,
+      "uniqueItems": true,
       "items": {
-        "type": "object",
-        "required": ["id", "index", "name", "hebrew_name", "gematria", "transliteration", "machine_token", "representations"],
-        "properties": {
-          "id": { "type": "string", "pattern": "^IVC:LETTER:[A-Z]+$" },
-          "index": { "type": "integer", "minimum": 1, "maximum": 22 },
-          "name": { "type": "string" },
-          "hebrew_name": { "type": "string" },
-          "gematria": { "type": "integer", "minimum": 1 },
-          "transliteration": { "type": "string" },
-          "machine_token": { "type": "string", "pattern": "^[A-Z]+$" },
-          "representations": {
-            "type": "object",
-            "required": ["MODERN", "PALEO", "PROTO", "RECOVERED"]
+        "type": "array",
+        "minItems": 11,
+        "maxItems": 11,
+        "prefixItems": [
+          {
+            "type": "string",
+            "pattern": "^[A-Z]+$"
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 22
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "pattern": "^[א-ת]$"
+          },
+          {
+            "type": "string",
+            "pattern": "^U\\+05[A-F0-9]{2}$"
+          },
+          {
+            "type": "string",
+            "pattern": "^[𐤀-𐤕]$"
+          },
+          {
+            "type": "string",
+            "pattern": "^U\\+109[0-9A-F]{2}$"
+          },
+          {
+            "type": "string",
+            "pattern": "^PHOENICIAN LETTER "
           }
-        },
-        "additionalProperties": true
+        ],
+        "items": false
       }
     },
-    "meta_states": { "type": "object", "required": ["ALEPH_OLAM"] }
+    "representation_defaults": {
+      "type": "object",
+      "required": [
+        "MODERN_HEBREW",
+        "ARAMAIC",
+        "PALEO_HEBREW",
+        "PHOENICIAN",
+        "PROTO_CANAANITE",
+        "PROTO_SINAITIC",
+        "IMPERIAL_ARAMAIC",
+        "SAMARITAN"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "MODERN_HEBREW": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "ARAMAIC": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence",
+            "requires_provenance"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "PALEO_HEBREW": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence",
+            "requires_provenance"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "PHOENICIAN": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "PROTO_CANAANITE": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence",
+            "requires_provenance"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "PROTO_SINAITIC": {
+          "type": "object",
+          "required": [
+            "status",
+            "confidence",
+            "requires_provenance"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ATTESTED",
+                "RECONSTRUCTED",
+                "PROPOSED",
+                "MODERN"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNASSIGNED"
+              ]
+            },
+            "requires_provenance": {
+              "const": true
+            }
+          }
+        },
+        "IMPERIAL_ARAMAIC": {
+          "const": {
+            "status": "ATTESTED",
+            "confidence": "HIGH"
+          }
+        },
+        "SAMARITAN": {
+          "const": {
+            "status": "ATTESTED",
+            "confidence": "HIGH"
+          }
+        }
+      }
+    },
+    "modern_final_forms": {
+      "const": {
+        "KAF": "ך",
+        "MEM": "ם",
+        "NUN": "ן",
+        "PE": "ף",
+        "TSADI": "ץ"
+      }
+    },
+    "overlay_registry": {
+      "type": "string"
+    },
+    "meta_states": {
+      "type": "object",
+      "required": [
+        "ALEPH_OLAM"
+      ],
+      "properties": {
+        "ALEPH_OLAM": {
+          "type": "object",
+          "required": [
+            "id",
+            "is_hebrew_letter",
+            "historical_script_member"
+          ],
+          "properties": {
+            "id": {
+              "const": "IVC:META:ALEPH_OLAM"
+            },
+            "is_hebrew_letter": {
+              "const": false
+            },
+            "historical_script_member": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
   },
   "additionalProperties": true
 }

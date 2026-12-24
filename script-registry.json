@@ -1,6 +1,6 @@
 {
   "schema": "ivritcode.script-registry",
-  "version": "2.0.0-alpha.2",
+  "version": "2.0.0-alpha.4",
   "description": "Canonical Hebrew letter identities and historically grounded script representations for IvritCode.",
   "principles": {
     "glyph_is_identity": false,
@@ -10,52 +10,511 @@
     "machine_semantics_are_independent_of_font": true,
     "later_vocalization_and_cantillation_are_overlays": true
   },
-  "status_types": ["ATTESTED", "RECONSTRUCTED", "PROPOSED", "MODERN"],
-  "confidence_types": ["HIGH", "MEDIUM", "LOW", "UNASSIGNED"],
+  "status_types": [
+    "ATTESTED",
+    "RECONSTRUCTED",
+    "PROPOSED",
+    "MODERN"
+  ],
+  "confidence_types": [
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "UNASSIGNED"
+  ],
   "scripts": {
-    "MODERN_HEBREW": {"id":"IVC:SCRIPT:MODERN_HEBREW","name":"Modern / Square Hebrew","direction":"RTL","unicode_script":"Hebrew","font_role":"modern","status":"MODERN"},
-    "ARAMAIC": {"id":"IVC:SCRIPT:ARAMAIC","name":"Aramaic","direction":"RTL","unicode_strategy":"SOURCE_AWARE","font_role":"aramaic","status":"ATTESTED","note":"Specific glyphs must be tied to a named corpus, inscription, manuscript, period, or scholarly source."},
-    "PALEO_HEBREW": {"id":"IVC:SCRIPT:PALEO_HEBREW","name":"Paleo-Hebrew","direction":"RTL","unicode_strategy":"SOURCE_AWARE","font_role":"paleo_hebrew","status":"ATTESTED","note":"Do not treat the Unicode Phoenician glyph as a universal Paleo-Hebrew facsimile. Use source-aware Paleo-Hebrew forms for paleographic display."},
-    "PHOENICIAN": {"id":"IVC:SCRIPT:PHOENICIAN","name":"Phoenician","direction":"RTL","unicode_script":"Phoenician","font_role":"phoenician","status":"ATTESTED"},
-    "PROTO_CANAANITE": {"id":"IVC:SCRIPT:PROTO_CANAANITE","name":"Proto-Canaanite / Early Alphabetic","direction":"RTL","unicode_strategy":"SOURCE_AWARE_CUSTOM_GLYPH","font_role":"proto_canaanite","status":"ATTESTED_OR_RECONSTRUCTED","note":"Classification and glyph identity must carry provenance and confidence."},
-    "PROTO_SINAITIC": {"id":"IVC:SCRIPT:PROTO_SINAITIC","name":"Proto-Sinaitic","direction":"RTL","unicode_strategy":"SOURCE_AWARE_CUSTOM_GLYPH","font_role":"proto_sinaitic","status":"ATTESTED_OR_RECONSTRUCTED","note":"Use only source-aware forms and explicitly record scholarly uncertainty."}
+    "MODERN_HEBREW": {
+      "id": "IVC:SCRIPT:MODERN_HEBREW",
+      "name": "Modern / Square Hebrew",
+      "direction": "RTL",
+      "unicode_script": "Hebrew",
+      "font_role": "modern",
+      "status": "MODERN"
+    },
+    "ARAMAIC": {
+      "id": "IVC:SCRIPT:ARAMAIC",
+      "name": "Aramaic",
+      "direction": "RTL",
+      "unicode_strategy": "SOURCE_AWARE",
+      "font_role": "aramaic",
+      "status": "ATTESTED",
+      "note": "Specific glyphs must be tied to a named corpus, inscription, manuscript, period, or scholarly source."
+    },
+    "PALEO_HEBREW": {
+      "id": "IVC:SCRIPT:PALEO_HEBREW",
+      "name": "Paleo-Hebrew",
+      "direction": "RTL",
+      "unicode_strategy": "SOURCE_AWARE",
+      "font_role": "paleo_hebrew",
+      "status": "ATTESTED",
+      "note": "Do not treat the Unicode Phoenician glyph as a universal Paleo-Hebrew facsimile. Use source-aware Paleo-Hebrew forms for paleographic display."
+    },
+    "PHOENICIAN": {
+      "id": "IVC:SCRIPT:PHOENICIAN",
+      "name": "Phoenician",
+      "direction": "RTL",
+      "unicode_script": "Phoenician",
+      "font_role": "phoenician",
+      "status": "ATTESTED"
+    },
+    "PROTO_CANAANITE": {
+      "id": "IVC:SCRIPT:PROTO_CANAANITE",
+      "name": "Proto-Canaanite / Early Alphabetic",
+      "direction": "RTL",
+      "unicode_strategy": "SOURCE_AWARE_CUSTOM_GLYPH",
+      "font_role": "proto_canaanite",
+      "status": "ATTESTED_OR_RECONSTRUCTED",
+      "note": "Classification and glyph identity must carry provenance and confidence."
+    },
+    "PROTO_SINAITIC": {
+      "id": "IVC:SCRIPT:PROTO_SINAITIC",
+      "name": "Proto-Sinaitic",
+      "direction": "RTL",
+      "unicode_strategy": "SOURCE_AWARE_CUSTOM_GLYPH",
+      "font_role": "proto_sinaitic",
+      "status": "ATTESTED_OR_RECONSTRUCTED",
+      "note": "Use only source-aware forms and explicitly record scholarly uncertainty."
+    },
+    "IMPERIAL_ARAMAIC": {
+      "id": "IVC:SCRIPT:IMPERIAL_ARAMAIC",
+      "name": "Imperial Aramaic (Unicode reference)",
+      "direction": "RTL",
+      "font_role": "imperial_aramaic",
+      "status": "ATTESTED",
+      "unicode_strategy": "REFERENCE_ONLY",
+      "note": "Modern encoded reference shapes; not a facsimile or transcription of any specific manuscript. Elephantine cursive informs the historical encoding proposal.",
+      "reference": {
+        "kind": "UNICODE_REFERENCE",
+        "unicode_start": 67648,
+        "unicode_names": [
+          "IMPERIAL ARAMAIC LETTER ALEPH",
+          "IMPERIAL ARAMAIC LETTER BETH",
+          "IMPERIAL ARAMAIC LETTER GIMEL",
+          "IMPERIAL ARAMAIC LETTER DALETH",
+          "IMPERIAL ARAMAIC LETTER HE",
+          "IMPERIAL ARAMAIC LETTER WAW",
+          "IMPERIAL ARAMAIC LETTER ZAYIN",
+          "IMPERIAL ARAMAIC LETTER HETH",
+          "IMPERIAL ARAMAIC LETTER TETH",
+          "IMPERIAL ARAMAIC LETTER YODH",
+          "IMPERIAL ARAMAIC LETTER KAPH",
+          "IMPERIAL ARAMAIC LETTER LAMEDH",
+          "IMPERIAL ARAMAIC LETTER MEM",
+          "IMPERIAL ARAMAIC LETTER NUN",
+          "IMPERIAL ARAMAIC LETTER SAMEKH",
+          "IMPERIAL ARAMAIC LETTER AYIN",
+          "IMPERIAL ARAMAIC LETTER PE",
+          "IMPERIAL ARAMAIC LETTER SADHE",
+          "IMPERIAL ARAMAIC LETTER QOPH",
+          "IMPERIAL ARAMAIC LETTER RESH",
+          "IMPERIAL ARAMAIC LETTER SHIN",
+          "IMPERIAL ARAMAIC LETTER TAW"
+        ],
+        "chart": "https://www.unicode.org/charts/PDF/U10840.pdf",
+        "context": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/",
+        "evidence": "https://www.unicode.org/wg2/docs/n3339.pdf",
+        "font": "Noto Sans Imperial Aramaic",
+        "license": "OFL-1.1"
+      }
+    },
+    "SAMARITAN": {
+      "id": "IVC:SCRIPT:SAMARITAN",
+      "name": "Samaritan (Unicode reference)",
+      "direction": "RTL",
+      "font_role": "samaritan",
+      "status": "ATTESTED",
+      "unicode_strategy": "REFERENCE_ONLY",
+      "note": "A living script used by Samaritan communities for Samaritan Hebrew and Samaritan Aramaic. Digital reference letterforms, not manuscript facsimiles or Paleo-Hebrew substitutes.",
+      "reference": {
+        "kind": "UNICODE_REFERENCE",
+        "unicode_start": 2048,
+        "unicode_names": [
+          "SAMARITAN LETTER ALAF",
+          "SAMARITAN LETTER BIT",
+          "SAMARITAN LETTER GAMAN",
+          "SAMARITAN LETTER DALAT",
+          "SAMARITAN LETTER IY",
+          "SAMARITAN LETTER BAA",
+          "SAMARITAN LETTER ZEN",
+          "SAMARITAN LETTER IT",
+          "SAMARITAN LETTER TIT",
+          "SAMARITAN LETTER YUT",
+          "SAMARITAN LETTER KAAF",
+          "SAMARITAN LETTER LABAT",
+          "SAMARITAN LETTER MIM",
+          "SAMARITAN LETTER NUN",
+          "SAMARITAN LETTER SINGAAT",
+          "SAMARITAN LETTER IN",
+          "SAMARITAN LETTER FI",
+          "SAMARITAN LETTER TSAADIY",
+          "SAMARITAN LETTER QUF",
+          "SAMARITAN LETTER RISH",
+          "SAMARITAN LETTER SHAN",
+          "SAMARITAN LETTER TAAF"
+        ],
+        "chart": "https://www.unicode.org/charts/PDF/U0800.pdf",
+        "context": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/",
+        "evidence": "https://www.unicode.org/wg2/docs/n3377.pdf",
+        "font": "Noto Sans Samaritan",
+        "license": "OFL-1.1"
+      }
+    }
   },
   "letters": [
-    ["ALEPH",1,"Aleph","אָלֶף",1,"ʾ","א","U+05D0","𐤀","U+10900","PHOENICIAN LETTER ALF"],
-    ["BET",2,"Bet","בֵּית",2,"b","ב","U+05D1","𐤁","U+10901","PHOENICIAN LETTER BET"],
-    ["GIMEL",3,"Gimel","גִּימֶל",3,"g","ג","U+05D2","𐤂","U+10902","PHOENICIAN LETTER GAML"],
-    ["DALET",4,"Dalet","דָּלֶת",4,"d","ד","U+05D3","𐤃","U+10903","PHOENICIAN LETTER DELT"],
-    ["HE",5,"He","הֵא",5,"h","ה","U+05D4","𐤄","U+10904","PHOENICIAN LETTER HE"],
-    ["VAV",6,"Vav","וָו",6,"w/v","ו","U+05D5","𐤅","U+10905","PHOENICIAN LETTER WAU"],
-    ["ZAYIN",7,"Zayin","זַיִן",7,"z","ז","U+05D6","𐤆","U+10906","PHOENICIAN LETTER ZAI"],
-    ["CHET",8,"Chet","חֵית",8,"ḥ","ח","U+05D7","𐤇","U+10907","PHOENICIAN LETTER HET"],
-    ["TET",9,"Tet","טֵית",9,"ṭ","ט","U+05D8","𐤈","U+10908","PHOENICIAN LETTER TET"],
-    ["YOD",10,"Yod","יוֹד",10,"y","י","U+05D9","𐤉","U+10909","PHOENICIAN LETTER YOD"],
-    ["KAF",11,"Kaf","כַּף",20,"k","כ","U+05DB","𐤊","U+1090A","PHOENICIAN LETTER KAF"],
-    ["LAMED",12,"Lamed","לָמֶד",30,"l","ל","U+05DC","𐤋","U+1090B","PHOENICIAN LETTER LAMD"],
-    ["MEM",13,"Mem","מֵם",40,"m","מ","U+05DE","𐤌","U+1090C","PHOENICIAN LETTER MEM"],
-    ["NUN",14,"Nun","נוּן",50,"n","נ","U+05E0","𐤍","U+1090D","PHOENICIAN LETTER NUN"],
-    ["SAMEKH",15,"Samekh","סָמֶךְ",60,"s","ס","U+05E1","𐤎","U+1090E","PHOENICIAN LETTER SEMK"],
-    ["AYIN",16,"Ayin","עַיִן",70,"ʿ","ע","U+05E2","𐤏","U+1090F","PHOENICIAN LETTER AIN"],
-    ["PE",17,"Pe","פֵּא",80,"p","פ","U+05E4","𐤐","U+10910","PHOENICIAN LETTER PE"],
-    ["TSADI",18,"Tsadi","צָדִי",90,"ṣ","צ","U+05E6","𐤑","U+10911","PHOENICIAN LETTER SADE"],
-    ["QOF",19,"Qof","קוֹף",100,"q","ק","U+05E7","𐤒","U+10912","PHOENICIAN LETTER QOF"],
-    ["RESH",20,"Resh","רֵישׁ",200,"r","ר","U+05E8","𐤓","U+10913","PHOENICIAN LETTER ROSH"],
-    ["SHIN",21,"Shin","שִׁין",300,"š","ש","U+05E9","𐤔","U+10914","PHOENICIAN LETTER SHIN"],
-    ["TAV",22,"Tav","תָּו",400,"t","ת","U+05EA","𐤕","U+10915","PHOENICIAN LETTER TAU"]
+    [
+      "ALEPH",
+      1,
+      "Aleph",
+      "אָלֶף",
+      1,
+      "ʾ",
+      "א",
+      "U+05D0",
+      "𐤀",
+      "U+10900",
+      "PHOENICIAN LETTER ALF"
+    ],
+    [
+      "BET",
+      2,
+      "Bet",
+      "בֵּית",
+      2,
+      "b",
+      "ב",
+      "U+05D1",
+      "𐤁",
+      "U+10901",
+      "PHOENICIAN LETTER BET"
+    ],
+    [
+      "GIMEL",
+      3,
+      "Gimel",
+      "גִּימֶל",
+      3,
+      "g",
+      "ג",
+      "U+05D2",
+      "𐤂",
+      "U+10902",
+      "PHOENICIAN LETTER GAML"
+    ],
+    [
+      "DALET",
+      4,
+      "Dalet",
+      "דָּלֶת",
+      4,
+      "d",
+      "ד",
+      "U+05D3",
+      "𐤃",
+      "U+10903",
+      "PHOENICIAN LETTER DELT"
+    ],
+    [
+      "HE",
+      5,
+      "He",
+      "הֵא",
+      5,
+      "h",
+      "ה",
+      "U+05D4",
+      "𐤄",
+      "U+10904",
+      "PHOENICIAN LETTER HE"
+    ],
+    [
+      "VAV",
+      6,
+      "Vav",
+      "וָו",
+      6,
+      "w/v",
+      "ו",
+      "U+05D5",
+      "𐤅",
+      "U+10905",
+      "PHOENICIAN LETTER WAU"
+    ],
+    [
+      "ZAYIN",
+      7,
+      "Zayin",
+      "זַיִן",
+      7,
+      "z",
+      "ז",
+      "U+05D6",
+      "𐤆",
+      "U+10906",
+      "PHOENICIAN LETTER ZAI"
+    ],
+    [
+      "CHET",
+      8,
+      "Chet",
+      "חֵית",
+      8,
+      "ḥ",
+      "ח",
+      "U+05D7",
+      "𐤇",
+      "U+10907",
+      "PHOENICIAN LETTER HET"
+    ],
+    [
+      "TET",
+      9,
+      "Tet",
+      "טֵית",
+      9,
+      "ṭ",
+      "ט",
+      "U+05D8",
+      "𐤈",
+      "U+10908",
+      "PHOENICIAN LETTER TET"
+    ],
+    [
+      "YOD",
+      10,
+      "Yod",
+      "יוֹד",
+      10,
+      "y",
+      "י",
+      "U+05D9",
+      "𐤉",
+      "U+10909",
+      "PHOENICIAN LETTER YOD"
+    ],
+    [
+      "KAF",
+      11,
+      "Kaf",
+      "כַּף",
+      20,
+      "k",
+      "כ",
+      "U+05DB",
+      "𐤊",
+      "U+1090A",
+      "PHOENICIAN LETTER KAF"
+    ],
+    [
+      "LAMED",
+      12,
+      "Lamed",
+      "לָמֶד",
+      30,
+      "l",
+      "ל",
+      "U+05DC",
+      "𐤋",
+      "U+1090B",
+      "PHOENICIAN LETTER LAMD"
+    ],
+    [
+      "MEM",
+      13,
+      "Mem",
+      "מֵם",
+      40,
+      "m",
+      "מ",
+      "U+05DE",
+      "𐤌",
+      "U+1090C",
+      "PHOENICIAN LETTER MEM"
+    ],
+    [
+      "NUN",
+      14,
+      "Nun",
+      "נוּן",
+      50,
+      "n",
+      "נ",
+      "U+05E0",
+      "𐤍",
+      "U+1090D",
+      "PHOENICIAN LETTER NUN"
+    ],
+    [
+      "SAMEKH",
+      15,
+      "Samekh",
+      "סָמֶךְ",
+      60,
+      "s",
+      "ס",
+      "U+05E1",
+      "𐤎",
+      "U+1090E",
+      "PHOENICIAN LETTER SEMK"
+    ],
+    [
+      "AYIN",
+      16,
+      "Ayin",
+      "עַיִן",
+      70,
+      "ʿ",
+      "ע",
+      "U+05E2",
+      "𐤏",
+      "U+1090F",
+      "PHOENICIAN LETTER AIN"
+    ],
+    [
+      "PE",
+      17,
+      "Pe",
+      "פֵּא",
+      80,
+      "p",
+      "פ",
+      "U+05E4",
+      "𐤐",
+      "U+10910",
+      "PHOENICIAN LETTER PE"
+    ],
+    [
+      "TSADI",
+      18,
+      "Tsadi",
+      "צָדִי",
+      90,
+      "ṣ",
+      "צ",
+      "U+05E6",
+      "𐤑",
+      "U+10911",
+      "PHOENICIAN LETTER SADE"
+    ],
+    [
+      "QOF",
+      19,
+      "Qof",
+      "קוֹף",
+      100,
+      "q",
+      "ק",
+      "U+05E7",
+      "𐤒",
+      "U+10912",
+      "PHOENICIAN LETTER QOF"
+    ],
+    [
+      "RESH",
+      20,
+      "Resh",
+      "רֵישׁ",
+      200,
+      "r",
+      "ר",
+      "U+05E8",
+      "𐤓",
+      "U+10913",
+      "PHOENICIAN LETTER ROSH"
+    ],
+    [
+      "SHIN",
+      21,
+      "Shin",
+      "שִׁין",
+      300,
+      "š",
+      "ש",
+      "U+05E9",
+      "𐤔",
+      "U+10914",
+      "PHOENICIAN LETTER SHIN"
+    ],
+    [
+      "TAV",
+      22,
+      "Tav",
+      "תָּו",
+      400,
+      "t",
+      "ת",
+      "U+05EA",
+      "𐤕",
+      "U+10915",
+      "PHOENICIAN LETTER TAU"
+    ]
   ],
-  "letter_record_fields": ["machine_token","index","name","hebrew_name","gematria","transliteration","modern_glyph","modern_unicode","phoenician_glyph","phoenician_unicode","phoenician_unicode_name"],
+  "letter_record_fields": [
+    "machine_token",
+    "index",
+    "name",
+    "hebrew_name",
+    "gematria",
+    "transliteration",
+    "modern_glyph",
+    "modern_unicode",
+    "phoenician_glyph",
+    "phoenician_unicode",
+    "phoenician_unicode_name"
+  ],
   "representation_defaults": {
-    "MODERN_HEBREW": {"status":"MODERN","confidence":"HIGH"},
-    "PHOENICIAN": {"status":"ATTESTED","confidence":"HIGH"},
-    "ARAMAIC": {"status":"ATTESTED","confidence":"UNASSIGNED","requires_provenance":true},
-    "PALEO_HEBREW": {"status":"ATTESTED","confidence":"UNASSIGNED","requires_provenance":true},
-    "PROTO_CANAANITE": {"status":"ATTESTED","confidence":"UNASSIGNED","requires_provenance":true},
-    "PROTO_SINAITIC": {"status":"ATTESTED","confidence":"UNASSIGNED","requires_provenance":true}
+    "MODERN_HEBREW": {
+      "status": "MODERN",
+      "confidence": "HIGH"
+    },
+    "PHOENICIAN": {
+      "status": "ATTESTED",
+      "confidence": "HIGH"
+    },
+    "ARAMAIC": {
+      "status": "ATTESTED",
+      "confidence": "UNASSIGNED",
+      "requires_provenance": true
+    },
+    "PALEO_HEBREW": {
+      "status": "ATTESTED",
+      "confidence": "UNASSIGNED",
+      "requires_provenance": true
+    },
+    "PROTO_CANAANITE": {
+      "status": "ATTESTED",
+      "confidence": "UNASSIGNED",
+      "requires_provenance": true
+    },
+    "PROTO_SINAITIC": {
+      "status": "ATTESTED",
+      "confidence": "UNASSIGNED",
+      "requires_provenance": true
+    },
+    "IMPERIAL_ARAMAIC": {
+      "status": "ATTESTED",
+      "confidence": "HIGH"
+    },
+    "SAMARITAN": {
+      "status": "ATTESTED",
+      "confidence": "HIGH"
+    }
   },
   "overlay_registry": "modifier-registry.json",
-  "modern_final_forms": {"KAF":"ך","MEM":"ם","NUN":"ן","PE":"ף","TSADI":"ץ"},
+  "modern_final_forms": {
+    "KAF": "ך",
+    "MEM": "ם",
+    "NUN": "ן",
+    "PE": "ף",
+    "TSADI": "ץ"
+  },
   "meta_states": {
-    "ALEPH_OLAM": {"id":"IVC:META:ALEPH_OLAM","name":"Aleph Olam","type":"META_STATE","is_hebrew_letter":false,"historical_script_member":false,"description":"Reserved IvritCode meta-state operating on system-level state rather than representing a twenty-third historical Hebrew letter."}
+    "ALEPH_OLAM": {
+      "id": "IVC:META:ALEPH_OLAM",
+      "name": "Aleph Olam",
+      "type": "META_STATE",
+      "is_hebrew_letter": false,
+      "historical_script_member": false,
+      "description": "Reserved IvritCode meta-state operating on system-level state rather than representing a twenty-third historical Hebrew letter."
+    }
   }
 }

@@ -1,0 +1,162 @@
+{
+  "schema": "lumina-hidden-threads-source-card-0.1",
+  "collection": "The Hidden Threads of Torah",
+  "catalog": {
+    "relativePath": "/hidden-threads/gems.json",
+    "byteLength": 61375,
+    "sha256": "a289af18034f7b305adfcd2e519f8fb9821f2ac831b5844328459c9c2c778129",
+    "digestStatus": "computed",
+    "method": "SHA-256 of the exact fetched UTF-8 catalog response bytes; not a digest of the cited ancient source."
+  },
+  "discovery": {
+    "id": "02",
+    "title": "Fire and ash",
+    "theme": "The Beautiful Coincidence",
+    "verseOrReferenceLabel": "Exodus 3:2",
+    "displayedWord": {
+      "exactDisplay": "אֵשׁ · אַשׁ · ash",
+      "normalization": {
+        "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+        "hebrewTokens": [
+          {
+            "exact": "אֵשׁ",
+            "normalizedConsonants": "אש",
+            "startUTF16": 0,
+            "endUTF16": 4
+          },
+          {
+            "exact": "אַשׁ",
+            "normalizedConsonants": "אש",
+            "startUTF16": 7,
+            "endUTF16": 11
+          }
+        ]
+      }
+    },
+    "abstract": "Revocalize fire as ash, then notice the burning bush that is not consumed. The English word has a separate Germanic history.",
+    "evidenceClassification": {
+      "label": "Coincidence",
+      "description": "A beautiful poetic or phonetic connection without evidence of shared historical ancestry.",
+      "explicitClassificationNotes": [
+        "poetic coincidence, with a separate documented Semitic cognate."
+      ],
+      "limitation": "This is the curated discovery classification, not a numeric confidence score, a claim of common etymology, or independent validation of every citation. Preserve each block’s caveats."
+    },
+    "sourceWitnesses": {
+      "method": "Exact curated public research blocks and their explicit HTTPS links, as supplied in the catalog. Links were not re-fetched during export; the reference label may identify a verse, text, inscription, or topic. These blocks are research commentary, not complete ancient-source transcriptions.",
+      "blocks": [
+        {
+          "heading": "Richard's observation",
+          "bodyMarkdown": "אֵשׁ (esh, fire) with experimental pataḥ אַשׁ (ash). English *ash* refers to the residue of fire.",
+          "links": []
+        },
+        {
+          "heading": "Actual vs experimental",
+          "bodyMarkdown": "אֵשׁ is the actual Hebrew lexeme for fire, roughly /eʃ/ in modern Israeli Hebrew. The proposed sound /aʃ/ is a deliberate revocalization, not the biblical word for ash, which is אֵפֶר (efer). English ash derives through Germanic, not an established Hebrew loan. Compare attested Akkadian išātu, fire, [ORACC](https://oracc.museum.upenn.edu/cams/akno/cbd/akk/x000003080.html), a genuine Semitic correspondence.",
+          "links": [
+            {
+              "label": "ORACC",
+              "url": "https://oracc.museum.upenn.edu/cams/akno/cbd/akk/x000003080.html"
+            }
+          ]
+        },
+        {
+          "heading": "Textual resonance",
+          "bodyMarkdown": "Exodus 3:2 depicts a bush afire without being consumed. Fire without ash is a memorable literary juxtaposition of the Hebrew and English words, not evidence of their etymological kinship.",
+          "links": []
+        },
+        {
+          "heading": "Classification",
+          "bodyMarkdown": "poetic coincidence, with a separate documented Semitic cognate.",
+          "links": []
+        }
+      ]
+    },
+    "studyPath": "/hidden-threads.html#gem-02"
+  },
+  "collectionBoundary": "Only curated public research material and, when applicable, the explicit Word Lab reading choice are included. No personal reflections, bookmarks, reading history, Chavruta query or new run.",
+  "cardType": "word-lab-source-study",
+  "wordLab": {
+    "title": "What if we change just the vowel?",
+    "label": "Fire / ash",
+    "baseDisplay": {
+      "exactDisplay": "אש",
+      "normalization": {
+        "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+        "hebrewTokens": [
+          {
+            "exact": "אש",
+            "normalizedConsonants": "אש",
+            "startUTF16": 0,
+            "endUTF16": 2
+          }
+        ]
+      }
+    },
+    "selectedIndex": 0,
+    "selectedReading": {
+      "index": 0,
+      "displayedReading": {
+        "exactDisplay": "אֵשׁ",
+        "normalization": {
+          "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+          "hebrewTokens": [
+            {
+              "exact": "אֵשׁ",
+              "normalizedConsonants": "אש",
+              "startUTF16": 0,
+              "endUTF16": 4
+            }
+          ]
+        }
+      },
+      "label": "Esh · fire",
+      "readingStatus": "Attested Hebrew word",
+      "note": "The biblical word for fire. The burning bush in Exodus 3:2 burns without being consumed."
+    },
+    "comparisonReadings": [
+      {
+        "index": 0,
+        "displayedReading": {
+          "exactDisplay": "אֵשׁ",
+          "normalization": {
+            "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+            "hebrewTokens": [
+              {
+                "exact": "אֵשׁ",
+                "normalizedConsonants": "אש",
+                "startUTF16": 0,
+                "endUTF16": 4
+              }
+            ]
+          }
+        },
+        "label": "Esh · fire",
+        "readingStatus": "Attested Hebrew word",
+        "note": "The biblical word for fire. The burning bush in Exodus 3:2 burns without being consumed."
+      },
+      {
+        "index": 1,
+        "displayedReading": {
+          "exactDisplay": "אַשׁ",
+          "normalization": {
+            "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+            "hebrewTokens": [
+              {
+                "exact": "אַשׁ",
+                "normalizedConsonants": "אש",
+                "startUTF16": 0,
+                "endUTF16": 4
+              }
+            ]
+          }
+        },
+        "label": "Ash · imagined reading",
+        "readingStatus": "Experimental revocalization",
+        "note": "Changing the vowel evokes English ash, a residue of fire. The English word comes through Germanic, and אֵפֶר is a Hebrew word for ash."
+      }
+    ],
+    "limitation": "The selected reading is exactly the Word Lab display choice. Its reading-status label and note distinguish attested, experimental, extracted and variant forms as presented; the consonantal comparison is not evidence of an additional historical reading.",
+    "studyPath": "/hidden-threads.html#lab"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "lumina-hidden-threads-source-card-0.1",
+  "collection": "The Hidden Threads of Torah",
+  "catalog": {
+    "relativePath": "/hidden-threads/gems.json",
+    "byteLength": 61375,
+    "sha256": "a289af18034f7b305adfcd2e519f8fb9821f2ac831b5844328459c9c2c778129",
+    "digestStatus": "computed",
+    "method": "SHA-256 of the exact fetched UTF-8 catalog response bytes; not a digest of the cited ancient source."
+  },
+  "discovery": {
+    "id": "26",
+    "title": "The letter that hangs above a grandfather's name",
+    "theme": "The Letters That Speak",
+    "verseOrReferenceLabel": "Judges 18:30; Exodus 2:22",
+    "displayedWord": {
+      "exactDisplay": "מְנַשֶּׁה · מֹשֶׁה",
+      "normalization": {
+        "method": "Extract square Hebrew letter sequences and their attached Hebrew combining marks from the displayed label, preserve exact token text and UTF-16 offsets, then remove only Hebrew combining marks in NFD and return NFC consonantal text, preserving final letter forms. Do not transliterate ancient glyphs, Greek, Latin, or other languages; do not concatenate across punctuation or words. This is a comparison aid, not an attested source transcription or executable program.",
+        "hebrewTokens": [
+          {
+            "exact": "מְנַשֶּׁה",
+            "normalizedConsonants": "מנשה",
+            "startUTF16": 0,
+            "endUTF16": 9
+          },
+          {
+            "exact": "מֹשֶׁה",
+            "normalizedConsonants": "משה",
+            "startUTF16": 12,
+            "endUTF16": 18
+          }
+        ]
+      }
+    },
+    "abstract": "A suspended nun in the Aleppo Codex holds two possible names; Greek witnesses and rabbinic interpretation deepen the puzzle.",
+    "evidenceClassification": {
+      "label": "Documentary",
+      "description": "A verified text, manuscript, ancient translation, or inscription provides a tangible witness. Historical motive and direction can remain uncertain.",
+      "explicitClassificationNotes": [
+        "verified manuscript phenomenon plus actual divergent ancient translation witnesses and traditional interpretation. High confidence for attestation; uncertainty about original reading/historical motive. The verified Aleppo image and A/B distinction support this comparison. No original priority claim."
+      ],
+      "limitation": "This is the curated discovery classification, not a numeric confidence score, a claim of common etymology, or independent validation of every citation. Preserve each block’s caveats."
+    },
+    "sourceWitnesses": {
+      "method": "Exact curated public research blocks and their explicit HTTPS links, as supplied in the catalog. Links were not re-fetched during export; the reference label may identify a verse, text, inscription, or topic. These blocks are research commentary, not complete ancient-source transcriptions.",
+      "blocks": [
+        {
+          "heading": "Text and physical witness",
+          "bodyMarkdown": "Judges 18:30 names Jonathan, son of Gershom, son of Manasseh, as priest of the Danite shrine. The pointed Masoretic name is מְנַשֶּׁה, but the נ is suspended. Without it, the consonants are משה, Moses (ordinarily pointed מֹשֶׁה). Exodus 2:22 expressly names Gershom as Moses' son. Sefaria's Hebrew source for Judges 18:30 encodes the raised nun with superscript markup; [Judges 18:30](https://www.sefaria.org/Judges.18.30) and [Exodus 2:22](https://www.sefaria.org/Exodus.2.22).",
+          "links": [
+            {
+              "label": "Judges 18:30",
+              "url": "https://www.sefaria.org/Judges.18.30"
+            },
+            {
+              "label": "Exodus 2:22",
+              "url": "https://www.sefaria.org/Exodus.2.22"
+            }
+          ]
+        },
+        {
+          "heading": "Documentary image",
+          "bodyMarkdown": "[Raised Nun in Judges 18.30](https://commons.wikimedia.org/wiki/File:Raised_Nun_in_Judges_18.30.jpg), middle column of the reverse of extant folio 33, Aleppo Codex, c. 920 CE, attributed to Shlomo ben Buya'a. Public-domain manuscript crop (323 × 169 pixels, Commons SHA-1 fad33f81b4f12da4fbd4214e0d3a9e3dccf46b44; downloaded bytes verified). In the middle line, the small nun sits above the writing line between mem and shin. This is actual manuscript evidence, not a reconstructed letterform. The image does not tell us by itself why that letter was raised or when the tradition originated.",
+          "links": [
+            {
+              "label": "Raised Nun in Judges 18.30",
+              "url": "https://commons.wikimedia.org/wiki/File:Raised_Nun_in_Judges_18.30.jpg"
+            }
+          ]
+        },
+        {
+          "heading": "Ancient independent textual evidence",
+          "bodyMarkdown": "NETS Judges, printed p. 232 [PDF p. 38](https://ccat.sas.upenn.edu/nets/edition/07-judges-nets.pdf#page=38): the A recension has Moyses (Moses); B has Manasses (Manasseh). NETS introductory discussion explains that these are the two Greek textual traditions identified by Rahlfs (A and B), not necessarily every manuscript in each group independently. This is more than a modern typographic puzzle. The ancient versions preserve both readings in actual textual traditions; they do not establish which reading was original or the precise circumstances of the Hebrew variant.",
+          "links": [
+            {
+              "label": "PDF p. 38",
+              "url": "https://ccat.sas.upenn.edu/nets/edition/07-judges-nets.pdf#page=38"
+            }
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "bodyMarkdown": "[Rashi on Judges 18:30:1](https://www.sefaria.org/Rashi_on_Judges.18.30.1), drawing on Bava Batra 109b, explains the tradition as a change made out of respect for Moses, whose descendant's idolatrous conduct is narrated here. The suspended letter signals the alternative identity. Tamar Weissman, “The Dangling Nun, or Moses and the Case of the Smashed Infant: A Study in Midrashic Intertextuality,” *Megadim* 64 (2025), p. *5 and following, [PDF](https://kitveyet.herzog.ac.il/wp-content/uploads/2025/11/11The-Dangling-Nun-Tamar-Weissman.pdf), discusses the wider web of rabbinic textual associations. That is an interpretive reading, not a direct demonstration of the historical scribe's psychology.",
+          "links": [
+            {
+              "label": "Rashi on Judges 18:30:1",
+              "url": "https://www.sefaria.org/Rashi_on_Judges.18.30.1"
+            },
+            {
+              "label": "PDF",
+              "url": "https://kitveyet.herzog.ac.il/wp-content/uploads/2025/11/11The-Dangling-Nun-Tamar-Weissman.pdf"
+            }
+          ]
+        },
+        {
+          "heading": "Classification",
+          "bodyMarkdown": "verified manuscript phenomenon plus actual divergent ancient translation witnesses and traditional interpretation. High confidence for attestation; uncertainty about original reading/historical motive. The verified Aleppo image and A/B distinction support this comparison. No original priority claim.",
+          "links": []
+        }
+      ]
+    },
+    "studyPath": "/hidden-threads.html#gem-26"
+  },
+  "collectionBoundary": "Only curated public research material and, when applicable, the explicit Word Lab reading choice are included. No personal reflections, bookmarks, reading history, Chavruta query or new run.",
+  "cardType": "discovery-source-study"
+}

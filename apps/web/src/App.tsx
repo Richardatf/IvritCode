@@ -36,6 +36,7 @@ import {
   type IvritCodeExchange,
   type QECRunPassport,
 } from "@qec/spec";
+import LetterExplorer from "./components/LetterExplorer.js";
 import { HebrewKeyboard } from "./components/HebrewKeyboard.js";
 import { deletePreviousGrapheme, insertHebrewInput } from "./hebrewInput.js";
 import { downloadProgram, initialState, type InitialMode } from "./logic.js";
@@ -965,6 +966,10 @@ export function App() {
               ))}
             </div>
           </div>
+          <details className="reference-block" id="script-registry">
+            <summary>Optional: compare the historical script identities</summary>
+            <LetterExplorer />
+          </details>
           <div className="reference-block" id="modifiers">
             <div className="reference-heading">
               <div>
