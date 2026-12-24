@@ -17,7 +17,7 @@ export function LandingPage() {
           <b>→</b>
           <span>𐤀</span>
           <b>→</b>
-          <code>IVC:ALEPH</code>
+          <code>IVC:LETTER:ALEPH</code>
         </div>
         <p className="identity-caption">Same letter. Different representation. One identity.</p>
         <button
@@ -55,7 +55,7 @@ export function LandingPage() {
         <p>
           Explore Hebrew letters across modern and ancient writing traditions. Compare forms, follow
           their development, and keep each historical representation connected to one canonical
-          letter identity.
+          letter identity. In the Observatory, open the optional script comparison in the guide.
         </p>
       </section>
       <section className="new-landing-section">
