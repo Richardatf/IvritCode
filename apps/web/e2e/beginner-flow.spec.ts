@@ -58,3 +58,31 @@ test("executes the integer arithmetic example in the QEC playground", async ({ p
   await page.getByRole("button", { name: "Compile and run safe example" }).click();
   await expect(page.locator(".qec-lab").getByRole("alert")).toContainText("VerificationDenied");
 });
+
+test("binds a Passport to a completed run and invalidates it on source edits", async ({ page }) => {
+  await page.goto("/#observatory");
+  const editor = page.getByRole("textbox", { name: "First IvritCode program" });
+  const passport = page.getByRole("link", { name: "Inspect Run Passport" });
+  const run = page.getByRole("button", { name: "Run the letters" });
+  await editor.fill("אור");
+  await run.click();
+  const original = await passport.getAttribute("href");
+  expect(original).toContain("?passport=");
+  await page.getByRole("button", { name: "Watch the Journey" }).click();
+  await expect(page.getByText(/Step [1-3] of 3/)).toBeVisible();
+  await expect(passport).toHaveAttribute("href", original!);
+  await editor.fill("שלום");
+  await expect(passport).toHaveCount(0);
+  await expect(editor).toHaveValue("שלום");
+  await run.click();
+  const next = await passport.getAttribute("href");
+  expect(next).not.toBe(original);
+  const parsed = JSON.parse(new URL(next!).searchParams.get("passport")!);
+  expect(parsed.source).toBe("שלום");
+  await page.locator(".operator-menu button").first().click();
+  await expect(passport).toHaveCount(0);
+  await editor.fill("");
+  await run.click();
+  await expect(passport).toHaveCount(0);
+  await expect(page.getByRole("alert")).toContainText("Enter at least one");
+});
