@@ -4,7 +4,7 @@ export interface HebrewEdit {
   readonly error?: string;
 }
 const HEBREW_LETTER = /[\u05D0-\u05EA]/u;
-const HEBREW_MARK = /[\u0591-\u05BD\u05BF-\u05C2\u05C4-\u05C7]/u;
+const HEBREW_MARK = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/u;
 
 export function insertHebrewInput(
   value: string,
@@ -35,10 +35,18 @@ export function insertHebrewInput(
 }
 
 export function deletePreviousGrapheme(value: string, start: number, end: number): HebrewEdit {
-  if (start !== end) return { value: `${value.slice(0, start)}${value.slice(end)}`, caret: start };
-  if (start === 0) return { value, caret: 0 };
-  const segmenter = new Intl.Segmenter("he", { granularity: "grapheme" });
-  let boundary = 0;
-  for (const segment of segmenter.segment(value.slice(0, start))) boundary = segment.index;
-  return { value: `${value.slice(0, boundary)}${value.slice(start)}`, caret: boundary };
+  // Segment the full source, never a prefix ending inside a pointed letter.
+  // A partial selection expands to its enclosing graphemes; a caret inside
+  // a grapheme deletes that entire grapheme instead of stranding marks.
+  if (start === 0 && start === end) return { value, caret: 0 };
+  const boundaries = [
+    ...Array.from(
+      new Intl.Segmenter("he", { granularity: "grapheme" }).segment(value),
+      (s) => s.index,
+    ),
+    value.length,
+  ];
+  const from = boundaries.filter((b) => (start === end ? b < start : b <= start)).at(-1) ?? 0;
+  const to = boundaries.find((b) => b >= end) ?? value.length;
+  return { value: `${value.slice(0, from)}${value.slice(to)}`, caret: from };
 }

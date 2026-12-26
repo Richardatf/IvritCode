@@ -15,7 +15,6 @@ import {
   stateToLetterStream,
   toBalanced,
   type ExecutionResult,
-  type IvritState,
   type TraceMode,
 } from "@ivritcode/core";
 import { analyzeLexicon, loadLexicon, type LexiconData } from "@ivritcode/lexicon";
@@ -37,9 +36,16 @@ import {
   type QECRunPassport,
 } from "@qec/spec";
 import LetterExplorer from "./components/LetterExplorer.js";
+import { TorusSourceLink } from "./components/TorusSourceLink.js";
 import { HebrewKeyboard } from "./components/HebrewKeyboard.js";
 import { deletePreviousGrapheme, insertHebrewInput } from "./hebrewInput.js";
-import { downloadProgram, initialState, type InitialMode } from "./logic.js";
+import {
+  downloadProgram,
+  inspectInitialState,
+  legacyRegisterView,
+  parseSandboxRegister,
+  type InitialMode,
+} from "./logic.js";
 const SAMPLE = "# IvritCode · בראשית\nב ר א ש י ת";
 const QEC_SAMPLE = "יִ $r1, 5\nכִ $r1, 2\nלִ $r1, 3";
 const DEMO_SAMPLE = "בראשית";
@@ -110,8 +116,6 @@ interface ChavrutaResponse {
   valid: boolean;
   diagnostics: string[];
 }
-const valueAt = (result: ExecutionResult | undefined, index: number): IvritState | undefined =>
-  index < 0 ? result?.trace[0]?.before : (result?.trace[index]?.after ?? result?.finalState);
 export function App() {
   const [source, setSource] = useState(SAMPLE),
     [strict, setStrict] = useState(false),
@@ -186,37 +190,56 @@ export function App() {
     }, 700);
     return () => window.clearInterval(timer);
   }, [demoJourneyPlaying, demoResult]);
+  const initial = useMemo(() => inspectInitialState(mode, seed), [mode, seed]);
+  const registerView = legacyRegisterView(result, selectedStep, initial.state);
+  const state = registerView.state;
+  const clearLegacy = () => {
+    setPlaying(false);
+    setResult(undefined);
+    setSelectedStep(-1);
+    setError("");
+  };
+  const updateLegacySource = (next: string) => {
+    clearLegacy();
+    setSource(next);
+  };
   const run = () => {
+    clearLegacy();
+    if (!initial.state) return;
     try {
       const output = executeProgram(parseProgram(source, { filename: "observatory.ivc" }), {
-        initialState: initialState(mode, seed),
+        initialState: initial.state,
         strictModifiers: strict,
         trace: traceMode,
       });
       setResult(output);
-      setSelectedStep(traceMode === "none" ? output.trace.length - 1 : -1);
-      setPlaying(traceMode !== "none");
-      setError("");
+      setSelectedStep(traceMode === "full" ? -1 : output.stepsExecuted - 1);
+      setPlaying(traceMode === "full" && output.trace.length > 0);
     } catch (reason) {
       setError(reason instanceof Error ? `${reason.name}: ${reason.message}` : String(reason));
     }
   };
   const step = () => {
+    setPlaying(false);
+    if (!initial.state) return;
     try {
       const full = executeProgram(source, {
-        initialState: initialState(mode, seed),
+        initialState: initial.state,
         strictModifiers: strict,
         trace: "full",
       });
       setResult(full);
-      setSelectedStep((current) => Math.min(current + 1, full.trace.length - 1));
+      setSelectedStep((current) =>
+        Math.min(registerView.full ? current + 1 : 0, full.trace.length - 1),
+      );
+      setTraceMode("full");
       setError("");
     } catch (reason) {
+      clearLegacy();
       setError(reason instanceof Error ? reason.message : String(reason));
     }
   };
-  const state = valueAt(result, selectedStep) ?? initialState(mode, seed),
-    program = useMemo(() => {
+  const program = useMemo(() => {
       try {
         return parseProgram(source);
       } catch {
@@ -227,24 +250,31 @@ export function App() {
       () => analyzeGates(program ?? [], { directed, circular }),
       [program, directed, circular],
     ),
-    stream = stateToLetterStream(state),
-    matches = useMemo(() => analyzeLexicon(stream, lexicon), [stream, lexicon]);
+    stream = state ? stateToLetterStream(state) : "",
+    matches = useMemo(() => (stream ? analyzeLexicon(stream, lexicon) : []), [stream, lexicon]);
   const qecCompilation = useMemo(() => compileIvrit(qecSource), [qecSource]);
   const demoDisplayResult = useMemo(() => {
     if (!demoResult) return undefined;
+    if (!showDemoSteps) return demoResult;
     const visibleState =
       demoJourneyStep === 0
         ? makeAlphabetState(demoSource)
         : (demoResult.trace[Math.min(demoJourneyStep - 1, demoResult.trace.length - 1)]?.after ??
           demoResult.finalState);
     return { ...demoResult, finalState: visibleState };
-  }, [demoResult, demoJourneyStep, demoSource]);
+  }, [demoResult, demoJourneyStep, demoSource, showDemoSteps]);
   const constellation = useMemo(
     () => (demoDisplayResult ? analyzeConstellation(demoDisplayResult) : undefined),
     [demoDisplayResult],
   );
+  // Evidence describes the completed execution, not the animated display frame.
+  const completedConstellation = useMemo(
+    () => (demoResult ? analyzeConstellation(demoResult) : undefined),
+    [demoResult],
+  );
   const quantumEtzChaimUrl = useMemo(() => {
-    if (!demoResult || !constellation) return "https://quantumetzchaim.com/#ivritcode";
+    if (!demoResult || !demoResult.trace.length || !completedConstellation)
+      return "https://quantumetzchaim.com/#ivritcode";
     const exchange: IvritCodeExchange = {
       schemaVersion: IVRIT_EXCHANGE_VERSION,
       engineVersion: IVRIT_ENGINE_VERSION,
@@ -256,17 +286,18 @@ export function App() {
       sourceHash: contentHash({ source: demoSource }),
       initialState: makeAlphabetState(demoSource),
       finalState: demoResult.finalState,
-      hiddenKey: constellation.hiddenKey,
-      patternShape: constellation.patternShape,
-      returningLetters: constellation.returningLetters,
-      gates: constellation.strongestGates,
+      hiddenKey: completedConstellation.hiddenKey,
+      patternShape: completedConstellation.patternShape,
+      returningLetters: completedConstellation.returningLetters,
+      gates: completedConstellation.strongestGates,
     };
     return `https://quantumetzchaim.com/?exchange=${encodeURIComponent(JSON.stringify(exchange))}#ivritcode`;
-  }, [demoResult, constellation, demoSource]);
+  }, [demoResult, completedConstellation, demoSource]);
   const runPassport = useMemo<QECRunPassport | undefined>(() => {
     if (
       !demoResult ||
-      !constellation ||
+      !demoResult.trace.length ||
+      !completedConstellation ||
       demoResult.trace.some((event) => !event.before || !event.after)
     )
       return undefined;
@@ -275,10 +306,10 @@ export function App() {
       seed: demoResult.context.deterministicSeed,
       initialState: makeAlphabetState(demoSource),
       finalState: demoResult.finalState,
-      hiddenKey: constellation.hiddenKey,
-      patternShape: constellation.patternShape,
-      returningLetters: constellation.returningLetters,
-      gates: constellation.strongestGates,
+      hiddenKey: completedConstellation.hiddenKey,
+      patternShape: completedConstellation.patternShape,
+      returningLetters: completedConstellation.returningLetters,
+      gates: completedConstellation.strongestGates,
       trace: demoResult.trace.map((event) => ({
         letter: event.instruction.letter,
         before: event.before!,
@@ -286,7 +317,7 @@ export function App() {
         changedRegisters: event.changedRegisters.map((change) => change.index),
       })),
     });
-  }, [demoResult, constellation, demoSource]);
+  }, [demoResult, completedConstellation, demoSource]);
   const passportUrl = runPassport
     ? `https://quantumetzchaim.com/?passport=${encodeURIComponent(JSON.stringify(runPassport))}#ivritcode`
     : quantumEtzChaimUrl;
@@ -301,27 +332,44 @@ export function App() {
     link.click();
     URL.revokeObjectURL(url);
   };
-  const runDemo = () => {
-    const seededState = makeAlphabetState(demoSource);
-    setDemoResult(
-      executeProgram(demoSource, {
-        initialState: seededState,
-        deterministicSeed: seededState[ALEPH_OLAM_INDEX]!,
-        trace: "full",
-      }),
-    );
+  const resetDemoRun = () => {
+    setDemoResult(undefined);
     setShowDemoSteps(false);
     setShowConstellationReading(false);
     setDemoJourneyStep(0);
     setDemoJourneyPlaying(false);
   };
+  // Any source edit invalidates the complete prior trace and evidence atomically.
+  const updateDemoSource = (next: string) => {
+    resetDemoRun();
+    setDemoInputError("");
+    setDemoSource(next);
+  };
+  const runDemo = () => {
+    resetDemoRun();
+    setDemoInputError("");
+    try {
+      const seededState = makeAlphabetState(demoSource);
+      const output = executeProgram(demoSource, {
+        initialState: seededState,
+        deterministicSeed: seededState[ALEPH_OLAM_INDEX]!,
+        trace: "full",
+      });
+      if (!output.trace.length) {
+        setDemoInputError("Enter at least one executable Hebrew letter before running.");
+        return;
+      }
+      setDemoResult(output);
+    } catch (reason) {
+      setDemoInputError(reason instanceof Error ? reason.message : String(reason));
+    }
+  };
   const insertDemoText = (text: string) => {
     const editor = demoEditorRef.current;
     if (!editor) return;
     const edit = insertHebrewInput(demoSource, editor.selectionStart, editor.selectionEnd, text);
-    setDemoSource(edit.value);
+    if (edit.value !== demoSource) updateDemoSource(edit.value);
     setDemoInputError(edit.error ?? "");
-    setDemoResult(undefined);
     window.requestAnimationFrame(() => {
       editor.focus();
       editor.setSelectionRange(edit.caret, edit.caret);
@@ -331,29 +379,35 @@ export function App() {
     const editor = demoEditorRef.current;
     if (!editor) return;
     const edit = deletePreviousGrapheme(demoSource, editor.selectionStart, editor.selectionEnd);
-    setDemoSource(edit.value);
+    if (edit.value !== demoSource) updateDemoSource(edit.value);
     setDemoInputError("");
-    setDemoResult(undefined);
     window.requestAnimationFrame(() => {
       editor.focus();
       editor.setSelectionRange(edit.caret, edit.caret);
     });
   };
+  const clearQecRun = () => {
+    setQecRun(undefined);
+    setQecError("");
+  };
+  const updateQecSource = (next: string) => {
+    clearQecRun();
+    setQecSource(next);
+  };
+  const updateQecInput = (next: string) => {
+    clearQecRun();
+    setQecInput(next);
+  };
   const runQecExample = () => {
+    clearQecRun();
     try {
-      setQecRun(runQEC(qecSource, { r1: Number(qecInput) || 0 }));
-      setQecError("");
+      const r1 = parseSandboxRegister(qecInput);
+      setQecRun(runQEC(qecSource, { r1 }));
     } catch (reason) {
-      setQecRun(undefined);
       setQecError(reason instanceof Error ? reason.message : String(reason));
     }
   };
-  const reset = () => {
-    setPlaying(false);
-    setResult(undefined);
-    setSelectedStep(-1);
-    setError("");
-  };
+  const reset = clearLegacy;
   const download = () => {
     const url = URL.createObjectURL(downloadProgram(source)),
       link = document.createElement("a");
@@ -364,7 +418,7 @@ export function App() {
   };
   const upload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) setSource(await file.text());
+    if (file) updateLegacySource(await file.text());
   };
   const ask = async () => {
     if (!prompt.trim()) return;
@@ -497,7 +551,7 @@ export function App() {
               lang="he"
               aria-label="First IvritCode program"
               value={demoSource}
-              onChange={(event) => setDemoSource(event.target.value)}
+              onChange={(event) => updateDemoSource(event.target.value)}
               spellCheck={false}
             />
             <div className="toolbar">
@@ -506,8 +560,7 @@ export function App() {
               </button>
               <button
                 onClick={() => {
-                  setDemoSource("שלום");
-                  setDemoResult(undefined);
+                  updateDemoSource("שלום");
                 }}
               >
                 Try another word
@@ -691,9 +744,9 @@ export function App() {
                           initialState: makeAlphabetState(demoSource),
                           finalState: demoResult.finalState,
                           hiddenKeyValue: demoResult.finalState[ALEPH_OLAM_INDEX],
-                          symmetryScore: constellation.symmetryScore,
-                          rotationScore: constellation.rotationScore,
-                          dispersionScore: constellation.dispersionScore,
+                          symmetryScore: completedConstellation?.symmetryScore,
+                          rotationScore: completedConstellation?.rotationScore,
+                          dispersionScore: completedConstellation?.dispersionScore,
                         },
                         null,
                         2,
@@ -702,8 +755,7 @@ export function App() {
                   </details>
                   <button
                     onClick={() => {
-                      setDemoSource("");
-                      setDemoResult(undefined);
+                      updateDemoSource("");
                       demoEditorRef.current?.focus();
                     }}
                   >
@@ -793,8 +845,7 @@ export function App() {
             onInsert={insertDemoText}
             onDelete={deleteDemoText}
             onClear={() => {
-              setDemoSource("");
-              setDemoResult(undefined);
+              updateDemoSource("");
               setDemoInputError("");
               demoEditorRef.current?.focus();
             }}
@@ -879,8 +930,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => {
-                    setDemoSource("");
-                    setDemoResult(undefined);
+                    updateDemoSource("");
                     demoEditorRef.current?.focus();
                   }}
                 >
@@ -956,7 +1006,7 @@ export function App() {
                 <button
                   key={letter}
                   type="button"
-                  onClick={() => setDemoSource((current) => `${current}${letter}`)}
+                  onClick={() => updateDemoSource(`${demoSource}${letter}`)}
                   title={`Add ${name} to the beginner program`}
                 >
                   <span lang="he">{letter}</span>
@@ -1110,6 +1160,7 @@ export function App() {
               Run IvritCode
             </a>
           </div>
+          <TorusSourceLink source={demoSource} />
         </section>
         <details className="advanced-qec" id="compiler">
           <summary>Advanced: experimental ivritcode-0.1 compiler and QEC details</summary>
@@ -1151,21 +1202,26 @@ export function App() {
                   dir="rtl"
                   lang="he"
                   value={qecSource}
-                  onChange={(event) => setQecSource(event.target.value)}
+                  onChange={(event) => updateQecSource(event.target.value)}
                   spellCheck={false}
                 />
                 <label htmlFor="qec-r1">Initial r1 value</label>
                 <input
                   id="qec-r1"
-                  inputMode="numeric"
+                  inputMode="text"
+                  aria-describedby="qec-r1-help"
                   value={qecInput}
-                  onChange={(event) => setQecInput(event.target.value)}
+                  onChange={(event) => updateQecInput(event.target.value)}
                 />
+                <p id="qec-r1-help">
+                  Enter a signed decimal whole number. Blank, fractional, and unsafe values are not
+                  run.
+                </p>
                 <div className="toolbar">
                   <button className="primary" onClick={runQecExample}>
                     Compile and run safe example
                   </button>
-                  <button onClick={() => setQecSource(QEC_SAMPLE)}>Restore example</button>
+                  <button onClick={() => updateQecSource(QEC_SAMPLE)}>Restore example</button>
                 </div>
                 {qecError && (
                   <div className="error" role="alert">
@@ -1315,25 +1371,32 @@ export function App() {
                   lang="he"
                   aria-label="IvritCode source"
                   value={source}
-                  onChange={(e) => setSource(e.target.value)}
+                  onChange={(e) => updateLegacySource(e.target.value)}
                   spellCheck={false}
                 />
               </div>
+              {initial.error && (
+                <div className="error" role="alert">
+                  {initial.error}
+                </div>
+              )}
               {error && (
                 <div className="error" role="alert">
                   {error}
                 </div>
               )}
               <div className="toolbar">
-                <button className="primary" onClick={run}>
+                <button className="primary" onClick={run} disabled={!initial.state}>
                   Run program
                 </button>
-                <button onClick={step}>Step</button>
+                <button onClick={step} disabled={!initial.state}>
+                  Step
+                </button>
                 <button onClick={() => setPlaying(false)} disabled={!playing}>
                   Pause
                 </button>
                 <button onClick={reset}>Reset</button>
-                <button onClick={() => setSource(SAMPLE)}>Load example</button>
+                <button onClick={() => updateLegacySource(SAMPLE)}>Load example</button>
                 <button onClick={download}>Download .ivc</button>
                 <button onClick={() => fileRef.current?.click()}>Upload .ivc</button>
                 <input
@@ -1349,7 +1412,10 @@ export function App() {
                   <input
                     type="checkbox"
                     checked={strict}
-                    onChange={(e) => setStrict(e.target.checked)}
+                    onChange={(e) => {
+                      clearLegacy();
+                      setStrict(e.target.checked);
+                    }}
                   />{" "}
                   Strict modifiers
                 </label>
@@ -1357,7 +1423,10 @@ export function App() {
                   Trace
                   <select
                     value={traceMode}
-                    onChange={(e) => setTraceMode(e.target.value as TraceMode)}
+                    onChange={(e) => {
+                      clearLegacy();
+                      setTraceMode(e.target.value as TraceMode);
+                    }}
                   >
                     <option value="full">Full</option>
                     <option value="summary">Summary</option>
@@ -1366,7 +1435,13 @@ export function App() {
                 </label>
                 <label>
                   Initial state
-                  <select value={mode} onChange={(e) => setMode(e.target.value as InitialMode)}>
+                  <select
+                    value={mode}
+                    onChange={(e) => {
+                      clearLegacy();
+                      setMode(e.target.value as InitialMode);
+                    }}
+                  >
                     <option value="zero">Zero</option>
                     <option value="numeric">Numeric seed</option>
                     <option value="hebrew">Hebrew seed</option>
@@ -1377,7 +1452,10 @@ export function App() {
                     Seed
                     <input
                       value={seed}
-                      onChange={(e) => setSeed(e.target.value)}
+                      onChange={(e) => {
+                        clearLegacy();
+                        setSeed(e.target.value);
+                      }}
                       dir={mode === "hebrew" ? "rtl" : "ltr"}
                     />
                   </label>
@@ -1411,11 +1489,20 @@ export function App() {
                 />
                 <figcaption>Register topology · 22 visible operators and Aleph Olam</figcaption>
               </figure>
+              <p role="status">
+                {!state
+                  ? "Register values unavailable until the seed is valid."
+                  : result && !registerView.full
+                    ? "Completed register state; intermediate snapshots were not retained."
+                    : result
+                      ? "Full trace register checkpoint."
+                      : "Initial register state; run to inspect results."}
+              </p>
               <div className="state-summary">
                 <div>
                   <small>Step</small>
                   <strong>
-                    {selectedStep + 1}/{result?.stepsExecuted ?? 0}
+                    {registerView.step}/{result?.stepsExecuted ?? 0}
                   </strong>
                 </div>
                 <div>
@@ -1425,11 +1512,18 @@ export function App() {
                 <div className="aleph-summary">
                   <small>Aleph Olam · אלף עולם</small>
                   <strong>
-                    {state[ALEPH_OLAM_INDEX]} <em>{toBalanced(state[ALEPH_OLAM_INDEX] as any)}</em>
+                    {state ? (
+                      <>
+                        {state[ALEPH_OLAM_INDEX]}{" "}
+                        <em>{toBalanced(state[ALEPH_OLAM_INDEX] as any)}</em>
+                      </>
+                    ) : (
+                      "—"
+                    )}
                   </strong>
                 </div>
               </div>
-              {view === "table" ? (
+              {!state ? null : view === "table" ? (
                 <table>
                   <caption>All IvritCode register values</caption>
                   <thead>
@@ -1454,10 +1548,7 @@ export function App() {
               ) : (
                 <div className={`registers ${view}`}>
                   {state.map((value, index) => {
-                    const previous =
-                        selectedStep > 0
-                          ? valueAt(result, selectedStep - 1)?.[index]
-                          : initialState(mode, seed)[index],
+                    const previous = registerView.previous?.[index],
                       delta = value - (previous ?? value);
                     return (
                       <article
@@ -1488,7 +1579,11 @@ export function App() {
                   <span>03</span>
                   <h2>Execution Trace</h2>
                 </div>
-                <p>Choose a checkpoint to restore its observed state.</p>
+                <p>
+                  {result && !registerView.full
+                    ? "Summary rows describe changes only. Choose Full tracing and run for checkpoint snapshots."
+                    : "Choose a checkpoint to restore its observed state."}
+                </p>
               </div>
               <div className="trace-list">
                 {!result?.trace.length ? (
@@ -1500,7 +1595,11 @@ export function App() {
                     <button
                       key={index}
                       className={selectedStep === index ? "selected" : ""}
-                      onClick={() => setSelectedStep(index)}
+                      disabled={!registerView.full}
+                      onClick={() => {
+                        setPlaying(false);
+                        setSelectedStep(index);
+                      }}
                     >
                       <b>{row.step.toString().padStart(2, "0")}</b>
                       <span lang="he">{row.instruction.source.raw}</span>
@@ -1635,7 +1734,9 @@ export function App() {
               Ask Chavruta
             </button>
             {chavruta?.program && (
-              <button onClick={() => setSource(chavruta.program)}>Load suggested program</button>
+              <button onClick={() => updateLegacySource(chavruta.program)}>
+                Load suggested program
+              </button>
             )}
           </div>
           <p className="assistant-status" role="status">
